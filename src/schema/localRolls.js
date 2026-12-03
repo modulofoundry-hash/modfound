@@ -115,18 +115,53 @@ function dieAverage({ number, faces }) {
 // improvisada não são dado/dano.
 const TAVERN_BRAWLER_DIE = { number: 1, faces: 4, className: "Tavern Brawler", classLevel: null };
 
-// Combina o dado de CLASSE (Monge/Pugilista) com o de Tavern Brawler, se o
-// personagem tiver os dois -- usa o de MAIOR média (ex: Pugilist nível 1 tem
-// 1d8, sempre melhor que o 1d4 do talento; um não-conjurador marcial comum
-// com só Tavern Brawler usa o 1d4). Decisão de julgamento própria (a regra
-// oficial não cobre "e se tiver os dois" explicitamente) -- documentado como
-// tal, não uma leitura literal do livro.
-export function resolveUnarmedStrikeDie(characterClasses, classMatches, feats) {
-  const classDie = resolveClassUnarmedStrikeDie(characterClasses, classMatches);
-  const hasTavernBrawler = (feats ?? []).some((f) => featName(f) === "Tavern Brawler");
-  if (!hasTavernBrawler) return classDie;
-  if (!classDie || dieAverage(TAVERN_BRAWLER_DIE) > dieAverage(classDie)) return TAVERN_BRAWLER_DIE;
-  return classDie;
+// Unarmed Fighting (Estilo, TCE 2014 + XPHB 2024, achado no Lote 120,
+// nov/2026): "1d6+For no desarmado, vira 1d8 se não estiver empunhando
+// NENHUMA arma nem escudo" -- mesma categoria de troca de dado-base do
+// Tavern Brawler, só que escolhido via `character.classChoices` (fighting
+// style), não `character.feats`, e com uma condição extra de equipamento que
+// o Tavern Brawler não tem. Fica de fora de propósito: "1d4 em alvo agarrado
+// no início do turno" -- efeito recorrente por turno, mesma exclusão já
+// usada em Poisoner (fora do motor de ataque/dano local).
+const UNARMED_FIGHTING_DIE = { number: 1, faces: 6, className: "Unarmed Fighting", classLevel: null };
+const UNARMED_FIGHTING_DIE_BARE = { number: 1, faces: 8, className: "Unarmed Fighting", classLevel: null };
+
+function hasUnarmedFightingStyle(character) {
+  return (character.classChoices ?? []).some((c) => c.name === "Unarmed Fighting");
+}
+
+// "Sem nenhuma arma nem escudo" -- só usado pelo bump d6->d8 acima, não
+// precisa da fórmula de CA inteira (`findEquipped`/computeArmorClass.js),
+// só saber se ALGUM item equipado é arma ou escudo (mundano ou mágico).
+function hasWeaponOrShieldEquipped(character, equipmentData) {
+  const equippedNames = new Set(
+    (character.equipment ?? []).filter((e) => e.equipped && e.name).map((e) => e.name.trim().toLowerCase()),
+  );
+  return (equipmentData ?? []).some((item) => {
+    if (!equippedNames.has((item.name ?? "").toLowerCase())) return false;
+    if (item.foundryType === "weapon") return true;
+    if (item.foundryType === "equipment" && item.armorType === "shield") return true;
+    if (item.foundryType === "magicItem" && item.category === "shield") return true;
+    return false;
+  });
+}
+
+// Combina o dado de CLASSE (Monge/Pugilista) com Tavern Brawler e Unarmed
+// Fighting, se o personagem tiver mais de um -- usa o de MAIOR média (ex:
+// Pugilist nível 1 tem 1d8, sempre melhor que o 1d4 do talento; um
+// não-conjurador marcial comum com só Tavern Brawler usa o 1d4). Decisão de
+// julgamento própria (a regra oficial não cobre "e se tiver mais de um"
+// explicitamente) -- documentado como tal, não uma leitura literal do livro.
+export function resolveUnarmedStrikeDie(character, classMatches, equipmentData) {
+  const candidates = [];
+  const classDie = resolveClassUnarmedStrikeDie(character.classes, classMatches);
+  if (classDie) candidates.push(classDie);
+  if ((character.feats ?? []).some((f) => featName(f) === "Tavern Brawler")) candidates.push(TAVERN_BRAWLER_DIE);
+  if (hasUnarmedFightingStyle(character)) {
+    candidates.push(hasWeaponOrShieldEquipped(character, equipmentData) ? UNARMED_FIGHTING_DIE : UNARMED_FIGHTING_DIE_BARE);
+  }
+  if (!candidates.length) return null;
+  return candidates.reduce((best, c) => (dieAverage(c) > dieAverage(best) ? c : best));
 }
 
 // Monge 2024 (Dexterous Attacks) usa o melhor entre Força e Destreza pro
@@ -206,15 +241,49 @@ export function resolveRaceMeleeBonusDamage(raceMatch, isRanged) {
   return { ...rollFormula(rider.dice), type: rider.type, label: rider.label };
 }
 
-// Proficiente se a CATEGORIA (simples/marcial) estiver entre as proficiências
-// de arma da classe original (mesma fonte que a caixa "Armas" da aba
-// Detalhes já usa), OU se a arma específica estiver em
-// `character.weaponProficiencies` (concedida por raça/talento).
-export function isProficientWithWeapon(character, originalClassMatch, equipmentEntry) {
+// Um item de `classData.weapons`/`raceMatch.weapons`/`feat.weapons` pode ser:
+// categoria crua ("simple"/"martial"), arma NOMEADA (baseItem, ex: "rapier"),
+// ou uma das 2 frases-filtro que o 2024 usa pra Monge/Ladino ("Martial
+// weapons that have the (Light|Finesse or Light) property") -- achado na
+// auditoria de talentos, Lote 89 (nov/2026): o check antigo só reconhecia
+// "simple"/"martial" cru, então QUALQUER entrada nomeada (ex: Ladino com
+// "rapier" na lista, sem ter "martial" inteiro) nunca contava como
+// proficiente de verdade pro motor de ataque local -- bug pré-existente,
+// não introduzido agora, só achado de carona junto do campo novo
+// `feat.weapons` (Martial Weapon Training 2024).
+const WEAPON_FILTER_PROPERTIES = {
+  "Martial weapons that have the Light property": ["lgt"],
+  "Martial weapons that have the Finesse or Light property": ["lgt", "fin"],
+};
+function weaponEntryGrantsProficiency(entry, equipmentEntry, parsed) {
+  if (entry === "simple" || entry === "martial") return parsed?.category === entry;
+  const filterProps = WEAPON_FILTER_PROPERTIES[entry];
+  if (filterProps) {
+    return parsed?.category === "martial" && filterProps.some((p) => (equipmentEntry?.properties ?? []).includes(p));
+  }
+  return !!equipmentEntry?.baseItem && entry.toLowerCase() === equipmentEntry.baseItem.toLowerCase();
+}
+
+// Proficiente se a arma (categoria, nome específico, ou frase-filtro de
+// propriedade) estiver coberta por classe, raça, talento (`feat.weapons`,
+// achado no Lote 89) OU pela lista de escolha aberta
+// (`character.weaponProficiencies`, Weapon Master/Hobgoblin -- também achado
+// no Lote 89: guardava `{sourceKey, weaponKey}`, comparar o objeto inteiro
+// contra uma string nunca batia, agora lê `.weaponKey`).
+export function isProficientWithWeapon(character, originalClassMatch, raceMatch, featsData, equipmentEntry) {
   const parsed = parseWeaponType(equipmentEntry?.weaponType);
-  const categoryProficient = !!parsed && (originalClassMatch?.weapons ?? []).includes(parsed.category);
-  const namedProficient = (character.weaponProficiencies ?? []).includes(equipmentEntry?.baseItem);
-  return categoryProficient || namedProficient;
+  if (!parsed) return false;
+  const sources = [originalClassMatch?.weapons ?? [], raceMatch?.weapons ?? []];
+  for (const entry of character.feats ?? []) {
+    const name = featName(entry);
+    const rules = featRules(entry);
+    const found =
+      (rules && featsData.find((f) => f.name === name && f.rules === rules)) ||
+      featsData.find((f) => f.name === name);
+    if (found?.weapons?.length) sources.push(found.weapons);
+  }
+  sources.push((character.weaponProficiencies ?? []).map((c) => c.weaponKey).filter(Boolean));
+  return sources.some((list) => list.some((entry) => weaponEntryGrantsProficiency(entry, equipmentEntry, parsed)));
 }
 
 // Acerto+dano de uma arma equipada -- SEM maestria 2024, crítico, versátil/
@@ -225,14 +294,14 @@ export function isProficientWithWeapon(character, originalClassMatch, equipmentE
 // (não reconfere aqui o tipo de arma/talento, confia no toggle já filtrado
 // na UI) -- dobra direto em `attackMod`/`damageMod`, mesma fórmula final
 // que o Foundry mostraria (ex: "2d6+13" em vez de "2d6+3").
-export function resolveWeaponAttack(character, totalLevel, originalClassMatch, equipmentEntry, mode = ADV_MODE.NORMAL, powerAttack = false) {
+export function resolveWeaponAttack(character, totalLevel, originalClassMatch, raceMatch, featsData, equipmentEntry, mode = ADV_MODE.NORMAL, powerAttack = false) {
   const prof = 2 + Math.floor(Math.max(totalLevel - 1, 0) / 4);
   const str = abilityMod(character.abilities?.str ?? 10);
   const dex = abilityMod(character.abilities?.dex ?? 10);
   const isFinesse = (equipmentEntry?.properties ?? []).includes("fin");
   const isRanged = parseWeaponType(equipmentEntry?.weaponType)?.ranged;
   const abilityScoreMod = isRanged ? dex : isFinesse ? Math.max(str, dex) : str;
-  const proficient = isProficientWithWeapon(character, originalClassMatch, equipmentEntry);
+  const proficient = isProficientWithWeapon(character, originalClassMatch, raceMatch, featsData, equipmentEntry);
   const attackMod = abilityScoreMod + (proficient ? prof : 0) - (powerAttack ? 5 : 0);
   const damageMod = abilityScoreMod + (powerAttack ? 10 : 0);
   const damage = equipmentEntry?.damage;

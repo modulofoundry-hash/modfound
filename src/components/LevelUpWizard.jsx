@@ -32,6 +32,7 @@ import { useAnimalEnhancementChoices } from "../hooks/useAnimalEnhancementChoice
 import featsData from "../data/content/feats.json";
 import optionalFeaturesData from "../data/content/optionalfeatures.json";
 import classesData from "../data/content/classes.json";
+import { isClassRulesCompatible } from "../schema/classEditions";
 import subclassesData from "../data/content/subclasses.json";
 import racesData from "../data/content/races.json";
 import backgroundsData from "../data/content/backgrounds.json";
@@ -226,8 +227,11 @@ export function LevelUpWizard({ initialCharacter, onSubmit, onCancel }) {
   const [stepKey, setStepKey] = useState(STEP_DEFS[0].key);
   const [spellBrowserOpen, setSpellBrowserOpen] = useState(false);
 
+  // Ver classEditions.js -- só trava por edição quando as DUAS versões
+  // existem de verdade (classe homebrew de edição única continua disponível
+  // pra qualquer rulesMode).
   const allClassesForAdd = character.rulesMode
-    ? classesData.filter((c) => c.rules === character.rulesMode)
+    ? classesData.filter((c) => isClassRulesCompatible(c, character.rulesMode))
     : classesData;
   const usedNames = new Set(character.classes.map((c) => c.name).filter(Boolean));
   const addableClasses = allClassesForAdd.filter((c) => !usedNames.has(c.name));

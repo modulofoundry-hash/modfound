@@ -79,6 +79,22 @@ const FEAT_AC_BONUSES = [
   },
 ];
 
+// Medium Armor Master (achado na auditoria de talentos, Lote 89, nov/2026):
+// "pode somar 3 em vez de 2 na CA com armadura média, se Destreza 16+" --
+// mecânica IDÊNTICA nas duas edições. Diferente das tabelas acima
+// (bônus FLAT que soma independente de quem ganhou a base), este NÃO pode
+// ser um add-on separado: ele só faz sentido quando a fórmula da própria
+// ARMADURA é quem está valendo como base (ex: um Tortle de armadura média
+// equipada mas usando a Armadura Natural 17 fixa não ganha nada daqui,
+// porque não está "usando" o cap de Destreza da armadura pra CA alguma).
+// Por isso entra ANTES da escolha de candidato, embutido no próprio valor
+// da fórmula de armadura. Toda armadura média deste banco tem `dexCap: 2`
+// (conferido em equipment.json, nenhuma exceção), então não precisa achar o
+// nome exato de qual armadura -- só elevar o teto de 2 pra 3.
+function hasMediumArmorMaster(character) {
+  return (character.feats ?? []).some((f) => featName(f) === "Medium Armor Master");
+}
+
 // Mesma ideia, mas pra `character.animalEnhancementChoices` (Simic Hybrid --
 // mecanismo dedicado, não `classChoices`, ver animalEnhancement.js).
 const ANIMAL_ENHANCEMENT_AC_BONUSES = [
@@ -195,9 +211,10 @@ function magicAcBonusParts(character, equipmentData) {
   return parts;
 }
 
-function armorFormula(armor, mods) {
+function armorFormula(armor, mods, dexCapBoost = 0) {
   if (!armor) return null;
-  const capped = armor.dexCap == null ? mods.dex : Math.min(mods.dex, armor.dexCap);
+  const dexCap = armor.dexCap == null ? null : armor.dexCap + (armor.armorType === "medium" ? dexCapBoost : 0);
+  const capped = dexCap == null ? mods.dex : Math.min(mods.dex, dexCap);
   return armor.ac + capped;
 }
 
@@ -225,7 +242,10 @@ export function computeArmorClassBreakdown(character, { equipmentData }) {
   // venceu (não uma lista confusa de "candidatos perdedores") -- reduce em vez de
   // Math.max solto, pra guardar o rótulo junto do valor vencedor.
   const baseCandidates = [];
-  if (armor) baseCandidates.push({ label: `Armadura (${armor.name})`, value: armorFormula(armor, mods) });
+  if (armor) {
+    const dexCapBoost = hasMediumArmorMaster(character) ? 1 : 0;
+    baseCandidates.push({ label: `Armadura (${armor.name})`, value: armorFormula(armor, mods, dexCapBoost) });
+  }
   else baseCandidates.push({ label: "Sem armadura (10 + mod. Destreza)", value: 10 + mods.dex });
   if (raceOverride) baseCandidates.push({ label: `Traço racial: ${character.race}`, value: raceOverride.value(mods) });
   if (classAllowed) {

@@ -39,6 +39,7 @@ import { hasActiveSpellcasting } from "../schema/spellProgression";
 import racesData from "../data/content/races.json";
 import backgroundsData from "../data/content/backgrounds.json";
 import classesData from "../data/content/classes.json";
+import { isClassRulesCompatible } from "../schema/classEditions";
 import subclassesData from "../data/content/subclasses.json";
 
 // Mesma lógica de tamanho de OriginPicker.jsx — array ["S","M"] (2024) ou
@@ -194,6 +195,7 @@ function accumulateItemChoices(counts, source, level) {
     if (tier.level >= prev._maxTierLevel) {
       prev._maxTierLevel = tier.level;
       prev.pool = tier.items ?? [];
+      if (tier.label) prev.label = tier.label;
     }
     counts.set(category, prev);
   }
@@ -632,9 +634,12 @@ export function CharacterCreationWizard({ initialValue, onSubmit, onCancel }) {
   const [nameRequiredError, setNameRequiredError] = useState(false);
   const [spellBrowserOpen, setSpellBrowserOpen] = useState(false);
 
-  // Classe é a única coisa filtrada de verdade por edição.
+  // Classe é a única coisa filtrada de verdade por edição -- mas só quando
+  // existem as DUAS versões de verdade (ver classEditions.js), senão uma
+  // classe homebrew de edição única (ex: Samurai X) sumiria pra quem
+  // escolheu a edição que ela não está marcada com.
   const allClasses = character.rulesMode
-    ? classesData.filter((c) => c.rules === character.rulesMode)
+    ? classesData.filter((c) => isClassRulesCompatible(c, character.rulesMode))
     : classesData;
 
   const appliers = useCharacterAppliers(setCharacter);

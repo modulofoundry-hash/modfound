@@ -268,6 +268,42 @@
     "spellChoices": []
   },
   {
+    "name": "Armas Brancas",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "category": "especialidadeMarcial",
+    "repeatable": false,
+    "classes": [
+      "Samurai X"
+    ],
+    "prerequisites": null,
+    "consumes": null,
+    "description": "<p>Você ganha +1 de bônus nas jogadas de ataque realizadas com uma arma com dano cortante.</p>",
+    "spellGrants": null,
+    "spellGrantsNote": null,
+    "spellChoices": []
+  },
+  {
+    "name": "Armas de Arremesso",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "category": "especialidadeMarcial",
+    "repeatable": false,
+    "classes": [
+      "Samurai X"
+    ],
+    "prerequisites": null,
+    "consumes": null,
+    "description": "<p>Você ganha +2 de bônus nas jogadas de ataque realizadas com uma arma de propriedade arremesso.</p>",
+    "spellGrants": null,
+    "spellGrantsNote": null,
+    "spellChoices": []
+  },
+  {
     "name": "Armor of Magical Strength",
     "source": "TCE",
     "sourceBook": "Tasha's Cauldron of Everything",
@@ -342,6 +378,24 @@
         }
       }
     ],
+    "spellGrantsNote": null,
+    "spellChoices": []
+  },
+  {
+    "name": "Arquearia",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "category": "especialidadeMarcial",
+    "repeatable": false,
+    "classes": [
+      "Samurai X"
+    ],
+    "prerequisites": null,
+    "consumes": null,
+    "description": "<p>Você ganha +2 de bônus nas jogadas de ataque realizadas com uma arma de ataque à distância que use munição.</p>",
+    "spellGrants": null,
     "spellGrantsNote": null,
     "spellChoices": []
   },
@@ -1434,6 +1488,24 @@
     "prerequisites": null,
     "consumes": null,
     "description": "<p>While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.</p>",
+    "spellGrants": null,
+    "spellGrantsNote": null,
+    "spellChoices": []
+  },
+  {
+    "name": "Defesa",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "category": "especialidadeMarcial",
+    "repeatable": false,
+    "classes": [
+      "Samurai X"
+    ],
+    "prerequisites": null,
+    "consumes": null,
+    "description": "<p>Enquanto estiver usando armadura, você ganha +1 de bônus em sua CA.</p>",
     "spellGrants": null,
     "spellGrantsNote": null,
     "spellChoices": []

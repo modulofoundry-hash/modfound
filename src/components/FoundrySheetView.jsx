@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ABILITIES, ABILITY_LABELS, ALIGNMENTS, LANGUAGES, SKILLS, featName, featRules, resolveCharacterResistances } from "../schema/character";
+import { ABILITIES, ABILITY_LABELS, ALIGNMENTS, LANGUAGES, SKILLS, featName, featRules, resolveCharacterResistances, resolveArmorProficiencies, resolveWeaponProficiencyEntries, resolveSpeed } from "../schema/character";
 import { resolveClassMatches } from "../schema/resolveClassMatches";
 import { computeGrantedSpells } from "../schema/grantedSpells";
 import { computeAllowedSpellNames, computeExpandedSpellPool } from "../schema/expandedSpellPool";
@@ -88,7 +88,7 @@ function buildExtraDamage(raceMatch, isRanged) {
 
 function computeLocalAttackResult(character, totalLevel, originalClassMatch, classMatches, itemName, mode = ADV_MODE.NORMAL, raceMatch = null, powerAttack = false) {
   if (itemName === "Unarmed Strike") {
-    const unarmedDie = resolveUnarmedStrikeDie(character.classes, classMatches, character.feats);
+    const unarmedDie = resolveUnarmedStrikeDie(character, classMatches, equipmentData);
     const abilityScoreMod = unarmedStrikeAbilityMod(character, unarmedDie?.className ?? null);
     const prof = proficiencyBonus(totalLevel);
     const { attack, damage } = rollAttack({
@@ -106,7 +106,7 @@ function computeLocalAttackResult(character, totalLevel, originalClassMatch, cla
   }
   const equipmentEntry = equipmentData.find((e) => e.name === itemName);
   if (!equipmentEntry) return null;
-  const { attack, damage } = resolveWeaponAttack(character, totalLevel, originalClassMatch, equipmentEntry, mode, powerAttack);
+  const { attack, damage } = resolveWeaponAttack(character, totalLevel, originalClassMatch, raceMatch, featsData, equipmentEntry, mode, powerAttack);
   return {
     ...toChatD20Result(attack),
     damage: { formula: damage.formula, total: damage.total, type: damage.type },
@@ -249,7 +249,7 @@ function weaponLabel(key) {
   return key ? key.charAt(0).toUpperCase() + key.slice(1) : key;
 }
 
-const ARMOR_LABELS = { light: "Leve", medium: "Média", heavy: "Pesada", shields: "Escudos" };
+const ARMOR_LABELS = { light: "Leve", medium: "Média", heavy: "Pesada", shield: "Escudos" };
 const WEAPON_LABELS = { simple: "Simples", martial: "Marcial" };
 const SCHOOL_ABBR = {
   Abjuration: "Abj",
@@ -317,6 +317,8 @@ function DetailsTab({
 }) {
   const prof = proficiencyBonus(totalLevel);
   const damageResistances = resolveCharacterResistances(character, raceMatch, featsData);
+  const armorProficiencies = resolveArmorProficiencies(character, originalClassMatch, raceMatch, featsData);
+  const weaponProficiencyEntries = resolveWeaponProficiencyEntries(character, originalClassMatch, raceMatch, featsData);
 
   // Clique em perícia/resistência/ataque faz DUAS coisas em paralelo, pedido
   // do usuário (nov/2026): manda o pedido pendente de sempre pro Foundry
@@ -571,11 +573,11 @@ function DetailsTab({
           )}
         </div>
 
-        {originalClassMatch?.armor?.length > 0 && (
+        {armorProficiencies.length > 0 && (
           <div className="foundry-box">
             <h4>Armaduras</h4>
             <div className="foundry-tag-row">
-              {originalClassMatch.armor.map((a) => (
+              {armorProficiencies.map((a) => (
                 <span key={a} className="foundry-tag">
                   {ARMOR_LABELS[a] ?? a}
                 </span>
@@ -584,11 +586,11 @@ function DetailsTab({
           </div>
         )}
 
-        {originalClassMatch?.weapons?.length > 0 && (
+        {weaponProficiencyEntries.length > 0 && (
           <div className="foundry-box">
             <h4>Armas</h4>
             <div className="foundry-tag-row">
-              {originalClassMatch.weapons.map((w) => (
+              {weaponProficiencyEntries.map((w) => (
                 <span key={w} className="foundry-tag">
                   {WEAPON_LABELS[w] ?? w}
                 </span>
@@ -1631,6 +1633,12 @@ export function FoundrySheetView({ character, onSave, profileId }) {
   // `quickAdjustHp` já aplica nos botões −/+.
   const [hpModalOpen, setHpModalOpen] = useState(false);
   const [hpModalValue, setHpModalValue] = useState("");
+  // Janela pra trocar o link da imagem do personagem (clique no círculo de
+  // retrato, só em modo de edição) -- `imageModalValue` começa com o link
+  // atual, pra já aparecer preenchido/com preview ao abrir.
+  const [imageModalOpen, setImageModalOpen] = useState(false);
+  const [imageModalValue, setImageModalValue] = useState("");
+  const [imageModalPreviewError, setImageModalPreviewError] = useState(false);
   // Mensagem do botão "Atualizar" (ver `refreshFromDatabase` abaixo) --
   // limpa sempre que a sessão de edição muda de estado, pra nunca sobrar
   // uma mensagem de uma rodada de edição anterior.
@@ -1723,7 +1731,7 @@ export function FoundrySheetView({ character, onSave, profileId }) {
   // já usada no resto do projeto (ver item 15 da memória do projeto).
   const originalClassMatch = useMemo(() => findClassMatch(view.classes?.[0], view.rulesMode), [view.classes, view.rulesMode]);
   const initiative = abilityMod(view.abilities?.dex ?? 10);
-  const speed = raceMatch?.speed;
+  const speed = resolveSpeed(view, raceMatch, featsData);
   const hp = view.hp ?? { value: 0, max: 0, temp: 0 };
   // CA automática: recalculada a partir do personagem atual (mesmo padrão de
   // Iniciativa/Deslocamento acima) enquanto `acAuto` estiver ligado. Editar o
@@ -1822,6 +1830,17 @@ export function FoundrySheetView({ character, onSave, profileId }) {
     quickAdjustHp(delta);
   }
 
+  function openImageModal() {
+    setImageModalValue(view.imageUrl || "");
+    setImageModalPreviewError(false);
+    setImageModalOpen(true);
+  }
+
+  function applyImageModalValue() {
+    onChange({ imageUrl: imageModalValue.trim() });
+    setImageModalOpen(false);
+  }
+
   // Teste de Resistência contra a Morte -- d20 fixo vs CD 10 (localRolls.js),
   // atualiza os contadores direto (sem edição) e manda o resultado só pro
   // chat GERAL (mesma lógica de visibilidade/vantagem da caixa vermelha).
@@ -1918,7 +1937,11 @@ export function FoundrySheetView({ character, onSave, profileId }) {
       </div>
 
       <header className="foundry-sheet-header">
-        <div className="foundry-sheet-portrait">
+        <div
+          className={editing ? "foundry-sheet-portrait foundry-sheet-portrait-editable" : "foundry-sheet-portrait"}
+          onClick={editing ? openImageModal : undefined}
+          title={editing ? "Clique para trocar o link da imagem" : undefined}
+        >
           {view.imageUrl ? (
             <img src={view.imageUrl} alt={view.name} />
           ) : (
@@ -2098,6 +2121,60 @@ export function FoundrySheetView({ character, onSave, profileId }) {
           </div>
         </div>
       </header>
+
+      {imageModalOpen && (
+        <div
+          className="modal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setImageModalOpen(false);
+          }}
+        >
+          <div className="modal-panel image-url-modal" onMouseDown={(event) => event.stopPropagation()}>
+            <div className="modal-header">
+              <h3>Imagem do personagem</h3>
+              <button type="button" onClick={() => setImageModalOpen(false)}>
+                Fechar
+              </button>
+            </div>
+            <div className="image-url-modal-preview">
+              {imageModalValue.trim() && !imageModalPreviewError ? (
+                <img
+                  src={imageModalValue.trim()}
+                  alt="Pré-visualização"
+                  onError={() => setImageModalPreviewError(true)}
+                  onLoad={() => setImageModalPreviewError(false)}
+                />
+              ) : (
+                <div className="foundry-sheet-portrait-empty">{imageModalPreviewError ? "✕" : "?"}</div>
+              )}
+            </div>
+            {imageModalPreviewError && imageModalValue.trim() && (
+              <p className="image-url-modal-error">Não foi possível carregar essa imagem.</p>
+            )}
+            <input
+              type="text"
+              autoFocus
+              value={imageModalValue}
+              placeholder="Link (URL) da imagem"
+              onChange={(event) => {
+                setImageModalValue(event.target.value);
+                setImageModalPreviewError(false);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") applyImageModalValue();
+              }}
+            />
+            <div className="image-url-modal-actions">
+              <button type="button" className="foundry-sheet-save" onClick={applyImageModalValue}>
+                Salvar
+              </button>
+              <button type="button" onClick={() => setImageModalOpen(false)}>
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {hpModalOpen && (
         <div

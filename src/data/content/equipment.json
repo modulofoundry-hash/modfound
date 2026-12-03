@@ -3791,6 +3791,29 @@
     "tier": "official"
   },
   {
+    "name": "Bisento",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 6,
+    "priceGp": 20,
+    "descriptionHtml": "",
+    "weaponType": "martialM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 10,
+      "type": "slashing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "rch",
+      "two"
+    ],
+    "tier": "homebrew"
+  },
+  {
     "name": "Bit and Bridle",
     "source": null,
     "sourceBook": "",
@@ -19069,6 +19092,18 @@
     "tier": "official"
   },
   {
+    "name": "Kaginawa",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "loot",
+    "weight": 1,
+    "priceGp": 15,
+    "descriptionHtml": "<p>Gancho de metal preso a uma corda longa, usado por ninjas e samurais pra escalar muros e superfícies difíceis. Concede um bônus de +2 em testes de Força (Atletismo) ou Destreza (Acrobacia) feitos pra escalar quando bem lançado e fixado. Também funciona como uma Corrente comum (pode ser usada para prender objetos ou criaturas, realizar manobras etc.).</p>",
+    "lootType": "gear",
+    "tier": "homebrew"
+  },
+  {
     "name": "Kagonesti Forest Shroud",
     "source": "DSotDQ",
     "sourceBook": "Dragonlance: Shadow of the Dragon Queen",
@@ -19087,6 +19122,55 @@
     "uses": null,
     "hasAttackActivity": false,
     "tier": "official"
+  },
+  {
+    "name": "Kama",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 2,
+    "priceGp": 1,
+    "descriptionHtml": "<p><b>Ágil.</b> Pode ser sacada em conjunto com uma ação de Atacar. Além disso, concede um bônus de +2 em testes de habilidade utilizando-a.</p>",
+    "weaponType": "simpleM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 4,
+      "type": "slashing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "fin",
+      "lgt"
+    ],
+    "tier": "homebrew"
+  },
+  {
+    "name": "Katana",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 3,
+    "priceGp": 15,
+    "descriptionHtml": "",
+    "weaponType": "martialM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 8,
+      "type": "slashing"
+    },
+    "versatileDamage": {
+      "number": 1,
+      "denomination": 10
+    },
+    "properties": [
+      "fin",
+      "ver"
+    ],
+    "tier": "homebrew"
   },
   {
     "name": "Keg of Alchemist's Fire",
@@ -19252,6 +19336,78 @@
     "tier": "official"
   },
   {
+    "name": "Kōsen",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "loot",
+    "weight": 0.25,
+    "priceGp": 5,
+    "descriptionHtml": "<p>Corda fina e escura usada por ninjas pra armar armadilhas discretas. Quando esticada como um fio-tropeço, uma criatura precisa de um teste de Sabedoria (Percepção) ou Inteligência (Investigação) CD 15 pra notá-la antes de passar por ela. Possui 15 pontos de vida por metro de corda e precisa de um teste de Força CD 20 pra ser rompida.</p>",
+    "lootType": "gear",
+    "tier": "homebrew"
+  },
+  {
+    "name": "Kunai",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 1,
+    "priceGp": 2,
+    "descriptionHtml": "<p><b>Oculta.</b> Ao acertar uma criatura surpresa, causa 2 dados de dano adicionais.</p>",
+    "weaponType": "simpleM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 4,
+      "type": "piercing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "fin",
+      "lgt",
+      "thr"
+    ],
+    "tier": "homebrew"
+  },
+  {
+    "name": "Kuroikona",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "loot",
+    "weight": 0.5,
+    "priceGp": 5,
+    "descriptionHtml": "<p>Pequena esfera de pólvora usada como distração. Ao ser lançada e detonada, produz um estrondo alto sem causar dano, audível a até 36 metros de distância.</p>",
+    "lootType": "gear",
+    "tier": "homebrew"
+  },
+  {
+    "name": "Kusarigama",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 5,
+    "priceGp": 25,
+    "descriptionHtml": "<p><b>Especial.</b> Consiste de uma foice (kama) com uma longa corrente presa ao cabo e um peso de metal na outra extremidade (kusari-fundo). Após realizar um ataque com a foice, uma criatura pode usar sua ação bônus para realizar uma jogada de ataque adicional com o peso da corrente, causando 1d4 de dano de concussão em um acerto. Esta arma também possui as características de uma Corrente -- pode ser usada para prender objetos ou criaturas, realizar manobras etc.</p>",
+    "weaponType": "martialM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 6,
+      "type": "slashing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "fin",
+      "two",
+      "spc"
+    ],
+    "tier": "homebrew"
+  },
+  {
     "name": "Kyrzin's Ooze",
     "source": "ERLW",
     "sourceBook": "Eberron: Rising from the Last War",
@@ -19322,6 +19478,29 @@
     "rarity": null,
     "requiresAttunement": false,
     "tier": "official"
+  },
+  {
+    "name": "Lança Yari",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 5,
+    "priceGp": 8,
+    "descriptionHtml": "",
+    "weaponType": "martialM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 10,
+      "type": "piercing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "rch",
+      "two"
+    ],
+    "tier": "homebrew"
   },
   {
     "name": "Lance",
@@ -21614,6 +21793,18 @@
     "tier": "official"
   },
   {
+    "name": "Metsubushi",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "loot",
+    "weight": 3,
+    "priceGp": 5,
+    "descriptionHtml": "<p>Pequeno saquinho de pó cegante, lançado contra os olhos de um inimigo. Uma criatura alvo deve ser bem-sucedida em um teste de resistência de Constituição CD 12 ou fica cega até o final do seu próximo turno.</p>",
+    "lootType": "gear",
+    "tier": "homebrew"
+  },
+  {
     "name": "Midnight Tears",
     "source": null,
     "sourceBook": "",
@@ -22771,6 +22962,28 @@
     "tier": "official"
   },
   {
+    "name": "Nodashi",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 5,
+    "priceGp": 40,
+    "descriptionHtml": "<p><b>Defensiva.</b> Caso esteja empunhando apenas esta arma, ela concede um bônus de +1 de CA (automatizado).</p>",
+    "weaponType": "martialM",
+    "baseItem": "",
+    "damage": {
+      "number": 2,
+      "denomination": 6,
+      "type": "slashing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "two"
+    ],
+    "tier": "homebrew"
+  },
+  {
     "name": "Nolzur's Marvelous Pigments",
     "source": "DMG",
     "sourceBook": "Dungeon Master's Guide (2014)",
@@ -22809,6 +23022,23 @@
     "uses": null,
     "hasAttackActivity": false,
     "tier": "official"
+  },
+  {
+    "name": "Ō-yoroi",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "equipment",
+    "weight": 60,
+    "priceGp": 200,
+    "descriptionHtml": "<p>Armadura de placas lamelares típica dos samurais, com acabamento ornamentado e cores vivas. Mesmas estatísticas de uma armadura de lastro (Splint Armor).</p>",
+    "armorType": "heavy",
+    "baseItem": "splint",
+    "ac": 17,
+    "dexCap": 0,
+    "strength": 15,
+    "stealthDisadvantage": false,
+    "tier": "homebrew"
   },
   {
     "name": "Oathbow",
@@ -32766,6 +32996,29 @@
     "tier": "official"
   },
   {
+    "name": "Shuriken",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 0.25,
+    "priceGp": 0.2,
+    "descriptionHtml": "",
+    "weaponType": "simpleR",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 4,
+      "type": "slashing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "fin",
+      "thr"
+    ],
+    "tier": "homebrew"
+  },
+  {
     "name": "Sickle",
     "source": null,
     "sourceBook": "",
@@ -37501,6 +37754,18 @@
     "tier": "official"
   },
   {
+    "name": "Tetsubushi (20)",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "loot",
+    "weight": 0.5,
+    "priceGp": 2,
+    "descriptionHtml": "<p>Pequenas pontas de metal espalhadas para cobrir uma área de 3 metros de lado. Qualquer criatura que entre nessa área andando em velocidade normal sofre 1 dano perfurante; mover-se pela área a metade do deslocamento evita o dano.</p>",
+    "lootType": "gear",
+    "tier": "homebrew"
+  },
+  {
     "name": "Thayan Spell Tattoo",
     "source": "FRHoF",
     "sourceBook": "Forgotten Realms: Heroes of Faerûn",
@@ -38160,6 +38425,28 @@
     "uses": null,
     "hasAttackActivity": false,
     "tier": "official"
+  },
+  {
+    "name": "Tonfa",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 2,
+    "priceGp": 0.5,
+    "descriptionHtml": "<p><b>Defensiva.</b> Caso esteja empunhando apenas esta arma, ela concede um bônus de +1 de CA (automatizado).</p>",
+    "weaponType": "simpleM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 6,
+      "type": "bludgeoning"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "lgt"
+    ],
+    "tier": "homebrew"
   },
   {
     "name": "Topaz",
@@ -39033,6 +39320,29 @@
     "uses": null,
     "hasAttackActivity": false,
     "tier": "official"
+  },
+  {
+    "name": "Wakizashi",
+    "source": "HBSamuraiX",
+    "sourceBook": "Equipamento Ninja e Samurai",
+    "rules": "2014",
+    "foundryType": "weapon",
+    "weight": 2,
+    "priceGp": 10,
+    "descriptionHtml": "<p><b>Ágil.</b> Pode ser sacada em conjunto com uma ação de Atacar. Além disso, concede um bônus de +2 em testes de habilidade utilizando-a.</p>",
+    "weaponType": "martialM",
+    "baseItem": "",
+    "damage": {
+      "number": 1,
+      "denomination": 6,
+      "type": "slashing"
+    },
+    "versatileDamage": null,
+    "properties": [
+      "fin",
+      "lgt"
+    ],
+    "tier": "homebrew"
   },
   {
     "name": "Wand",

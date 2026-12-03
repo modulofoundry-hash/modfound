@@ -7542,6 +7542,333 @@
     "unarmedStrikeDie": null
   },
   {
+    "name": "Samurai X",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "hitDie": "d12",
+    "savingThrows": [
+      "str",
+      "con"
+    ],
+    "armor": [
+      "light",
+      "medium",
+      "heavy",
+      "shields"
+    ],
+    "weapons": [
+      "simple",
+      "martial"
+    ],
+    "tools": [
+      "Ferramentas de Ferreiro"
+    ],
+    "toolChoice": null,
+    "skillChoice": {
+      "count": 2,
+      "from": [
+        "Acrobacia",
+        "Atletismo",
+        "História",
+        "Intuição",
+        "Intimidação",
+        "Furtividade",
+        "Medicina",
+        "Percepção",
+        "Sobrevivência"
+      ]
+    },
+    "equipmentSlots": [
+      {
+        "choice": true,
+        "options": [
+          {
+            "label": "a",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Ō-yoroi",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "b",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Brunea",
+                "quantity": 1
+              },
+              {
+                "type": "fixed",
+                "name": "Arco Longo",
+                "quantity": 1
+              },
+              {
+                "type": "fixed",
+                "name": "Flecha",
+                "quantity": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choice": true,
+        "options": [
+          {
+            "label": "a",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Katana",
+                "quantity": 1
+              },
+              {
+                "type": "fixed",
+                "name": "Tanto",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "b",
+            "grants": [
+              {
+                "type": "category",
+                "category": "martial",
+                "quantity": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choice": true,
+        "options": [
+          {
+            "label": "a",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Besta Leve",
+                "quantity": 1
+              },
+              {
+                "type": "fixed",
+                "name": "Virote de Besta",
+                "quantity": 20
+              }
+            ]
+          },
+          {
+            "label": "b",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Kunai",
+                "quantity": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choice": true,
+        "options": [
+          {
+            "label": "a",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Pacote de Aventureiro",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "label": "b",
+            "grants": [
+              {
+                "type": "fixed",
+                "name": "Pacote de Explorador",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subclassLevel": 3,
+    "spellcasting": null,
+    "asiLevels": [],
+    "expertiseLevels": [],
+    "optionalFeatureChoices": [],
+    "itemChoiceGrants": [
+      {
+        "level": 1,
+        "count": 1,
+        "items": [
+          "Arquearia",
+          "Armas Brancas",
+          "Armas de Arremesso",
+          "Defesa"
+        ],
+        "types": [
+          "feat",
+          "optionalFeature"
+        ],
+        "rules": "2014",
+        "label": "Especialidade Marcial"
+      }
+    ],
+    "spellProgression": null,
+    "features": [
+      {
+        "level": 1,
+        "name": "Luta Contra a Desonra",
+        "description": "O medo da desonra e o descumprimento de seus objetivos de vida concede ao Samurai motivação para lutar contra a derrota mesmo quando seu corpo chega ao limite.\n\nQuando o Samurai atinge 0 (zero) pontos de vida em combate, seu desejo por manter sua honra o dá motivação para retomar os sentidos concedendo 1d4+1 de vida. Ao atingir o 5º, 11º e 20º nível, soma-se um incremento de 1d4 nesta característica.\n\nUma vez que você use essa característica, você precisa terminar um descanso curto ou longo para usá-la de novo.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 2,
+        "name": "Experiência Oriental",
+        "description": "A partir do 2º nível, sua experiência em combate lhe garante a habilidade de prever o primeiro movimento de seu inimigo pela forma como ele aparenta se mover. Quando o combate iniciar, antes de seu turno faça um teste usando como CD a percepção passiva de seu inimigo. Se obtiver sucesso, o primeiro ataque do inimigo será realizado com desvantagem. Se houver mais de um inimigo esta habilidade só funcionará com o primeiro que desferir um ataque contra você. Cada novo inimigo que surgir estará imune a esta característica.\n\nNo 17º nível você consegue prever o primeiro e o segundo ataque.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 3,
+        "name": "Arquétipo Marcial",
+        "description": "No 3º nível, você escolhe um arquétipo o qual se esforçará para seguir as técnicas e estilos de combate dele: Mestre Samurai ou Ronin. O arquétipo confere a você características especiais no 3º nível e de novo no 7º, 10º, 15º e 18º nível.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 4,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Quando você atinge o 4° nível e novamente no 6°, 8°, 12°, 14°, 16° e 19° nível, você pode aumentar um valor de habilidade, à sua escolha, em 2 ou você pode aumentar dois valores de habilidade, à sua escolha, em 1. Como padrão, você não pode elevar um valor de habilidade acima de 20 com essa característica.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 5,
+        "name": "Ataque Extra",
+        "description": "A partir do 5º nível, você pode atacar duas vezes, ao invés de uma, quando usar a ação de Ataque durante seu turno.\n\nO número de ataques aumenta para três quando você alcançar o 11º nível e para quatro quando alcançar o 20º nível.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 6,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Veja Incremento no Valor de Habilidade (4º nível).",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 7,
+        "name": "Característica de Arquétipo Marcial",
+        "description": "Você ganha uma característica concedida pelo seu Arquétipo Marcial.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 8,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Veja Incremento no Valor de Habilidade (4º nível).",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 9,
+        "name": "Coragem Oriental",
+        "description": "A partir do 9º nível, você tem vantagem em um teste de resistência contra ficar amedrontado.\n\nVocê pode usar esta característica duas vezes entre descansos longos quando chegar no 13º nível e três vezes entre descansos longos quando chegar no 17º nível.\n\nUma vez que você use essa característica, você precisa terminar um descanso longo para recuperar um uso.",
+        "spellGrants": null,
+        "spellGrantsNote": null,
+        "uses": {
+          "max": "@scale.samurai-x.coragem-oriental",
+          "recovery": {
+            "lr": "all"
+          },
+          "scales": {
+            "@scale.samurai-x.coragem-oriental": [
+              [
+                9,
+                1
+              ],
+              [
+                13,
+                2
+              ],
+              [
+                17,
+                3
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "level": 10,
+        "name": "Característica de Arquétipo Marcial",
+        "description": "Você ganha uma característica concedida pelo seu Arquétipo Marcial.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 12,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Veja Incremento no Valor de Habilidade (4º nível).",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 14,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Veja Incremento no Valor de Habilidade (4º nível).",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 15,
+        "name": "Característica de Arquétipo Marcial",
+        "description": "Você ganha uma característica concedida pelo seu Arquétipo Marcial.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 16,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Veja Incremento no Valor de Habilidade (4º nível).",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 18,
+        "name": "Característica de Arquétipo Marcial",
+        "description": "Você ganha uma característica concedida pelo seu Arquétipo Marcial.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 19,
+        "name": "Incremento no Valor de Habilidade",
+        "description": "Veja Incremento no Valor de Habilidade (4º nível).",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      }
+    ],
+    "description": "<p>O ser estranho, de capacete com chifres dourados, armadura de placas e uma Katana em bainha esmaltada de cor azul, caminha sorrateiro pela floresta de bambus, silencioso e mortal.</p><p>Com suas vestes típicas e chamativas e um código de honra bem definido, o Bushido, os Samurais representam a ordem e honra onde quer que se encontrem. Samurais são guerreiros que servem a um senhor feudal e conservam a honra através de sua conduta baseada no código Bushido.</p>",
+    "spellGrants": null,
+    "spellGrantsNote": null,
+    "weaponMastery": null,
+    "unarmedStrikeDie": null
+  },
+  {
     "name": "Sorcerer",
     "source": "PHB",
     "sourceBook": "Player's Handbook (2014)",

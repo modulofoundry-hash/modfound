@@ -156,6 +156,81 @@ export function resolveCharacterResistances(character, raceMatch, featsData) {
   return Array.from(types).sort();
 }
 
+// Combina proficiência de armadura de classe + raça + talento numa lista só
+// -- achado na auditoria de talentos (nov/2026): a ficha só mostrava a de
+// CLASSE (`originalClassMatch.armor`), nunca a concedida por raça (ex: Dwarf
+// da Montanha, Githyanki, Hobgoblin) nem por talento (Heavily/Lightly/
+// Moderately Armored). Mesmas chaves em inglês de `classData.armor`
+// ("light"/"medium"/"heavy"/"shield") -- `feat.armor` foi corrigido de
+// português pra essa mesma convenção junto com esta função.
+export function resolveArmorProficiencies(character, originalClassMatch, raceMatch, featsData) {
+  const types = new Set(originalClassMatch?.armor ?? []);
+  for (const t of raceMatch?.armor ?? []) types.add(t);
+  for (const entry of character.feats ?? []) {
+    const name = featName(entry);
+    const rules = featRules(entry);
+    const found =
+      (rules && featsData.find((f) => f.name === name && f.rules === rules)) ||
+      featsData.find((f) => f.name === name);
+    for (const t of found?.armor ?? []) types.add(t);
+  }
+  return Array.from(types);
+}
+
+// Mesma ideia, pra proficiência de ARMA fixa (categoria/nomeada/frase-filtro)
+// de classe + raça + talento -- achado no Lote 89 (nov/2026) junto com o novo
+// campo `feat.weapons` (Martial Weapon Training 2024, só talento 2024 que
+// concede categoria inteira direto, sem escolha). NÃO inclui
+// `character.weaponProficiencies` de propósito -- isso é escolha ABERTA
+// (Weapon Master/Hobgoblin) já mostrada à parte na aba Talentos, não cabe
+// aqui (mesmo corte que a caixa "Armas" já fazia antes, só estendendo pra
+// raça/talento fixos).
+export function resolveWeaponProficiencyEntries(character, originalClassMatch, raceMatch, featsData) {
+  const entries = new Set(originalClassMatch?.weapons ?? []);
+  for (const t of raceMatch?.weapons ?? []) entries.add(t);
+  for (const entry of character.feats ?? []) {
+    const name = featName(entry);
+    const rules = featRules(entry);
+    const found =
+      (rules && featsData.find((f) => f.name === name && f.rules === rules)) ||
+      featsData.find((f) => f.name === name);
+    for (const t of found?.weapons ?? []) entries.add(t);
+  }
+  return Array.from(entries);
+}
+
+// Bônus fixo de Deslocamento por talento (`feat.speed`, pés) -- achado no
+// Lote 105 (nov/2026, Speedy) e generalizado no Lote 115 ao achar um SEGUNDO
+// talento com o mesmo tipo de bônus (Transmuted Anatomy, Arcana Unleashed):
+// o badge de Deslocamento na ficha lia `raceMatch.speed` puro, sem nenhum
+// mecanismo de bônus (diferente de Sentidos, que já tem campo editável
+// próprio -- `SensesInput.jsx` já avisa "ajuste aqui se algum Talento
+// conceder mais", então Blindsight do Skulker não precisa de nada novo). Só
+// soma no "walk" (regra real: "seu Deslocamento" = só o de andar, não
+// voo/natação/etc) -- preserva o formato número cru OU objeto `{walk,...}`
+// que `raceMatch.speed` já pode ter (ver formatSpeed.js). Edition-aware igual
+// resolveArmorProficiencies/resolveWeaponProficiencyEntries, pra não somar 2x
+// se algum talento futuro tiver edições com bônus diferentes.
+function featSpeedBonus(character, featsData) {
+  let bonus = 0;
+  for (const entry of character.feats ?? []) {
+    const name = featName(entry);
+    const rules = featRules(entry);
+    const found =
+      (rules && featsData.find((f) => f.name === name && f.rules === rules)) ||
+      featsData.find((f) => f.name === name);
+    bonus += found?.speed ?? 0;
+  }
+  return bonus;
+}
+export function resolveSpeed(character, raceMatch, featsData) {
+  const base = raceMatch?.speed;
+  const bonus = featSpeedBonus(character, featsData);
+  if (base == null || !bonus) return base;
+  if (typeof base === "number") return base + bonus;
+  return { ...base, walk: (base.walk ?? 30) + bonus };
+}
+
 export function createEmptyCharacter() {
   return {
     name: "",

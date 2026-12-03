@@ -44,6 +44,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -140,6 +141,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -456,6 +458,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -574,6 +577,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -679,6 +683,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -803,6 +808,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — 2 truques de Wizard à escolha (nível 3) + magias de domínio automáticas por nível + 4 magias de Wizard de nível 6-9 no nível 17 (Magical Mastery).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -893,6 +899,7 @@
     ],
     "spellGrantsNote": "Arcane Mastery — pool expandido de escolha (4 magias de Mago, uma por nível 6-9), mesmo mecanismo do Magical Secrets do Bardo. Nuance sempre-preparada não modelada (mesma limitação já documentada).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -985,6 +992,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1112,6 +1120,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1239,6 +1248,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1340,6 +1350,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1441,6 +1452,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1548,6 +1560,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1663,6 +1676,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1765,6 +1779,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1864,6 +1879,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1936,6 +1952,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -1995,6 +2012,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2081,6 +2099,7 @@
     ],
     "spellGrantsNote": "Misty Step (nível 6) vem da feature Spatial Exchange, separada da tabela principal de domínio.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2162,6 +2181,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2258,6 +2278,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2341,6 +2362,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2498,6 +2520,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2626,6 +2649,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2732,6 +2756,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2811,6 +2836,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2863,6 +2889,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2917,6 +2944,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -2984,6 +3012,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -3085,6 +3114,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -3170,6 +3200,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -3284,6 +3315,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -3362,6 +3394,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -3429,6 +3462,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -3505,6 +3539,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -3583,6 +3618,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -3648,6 +3684,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -3744,6 +3781,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -3829,6 +3867,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -4176,6 +4215,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -4325,6 +4365,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -4398,6 +4439,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -4476,6 +4518,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -4565,6 +4608,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -4624,6 +4668,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -4709,6 +4754,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -4821,6 +4867,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -4880,6 +4927,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -4970,6 +5018,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -5041,6 +5090,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -5128,6 +5178,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5230,6 +5281,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -5309,6 +5361,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5375,6 +5428,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5451,6 +5505,7 @@
     ],
     "spellGrantsNote": "Entrancing Movement (nível 6): Charm Person 'sempre preparada, sem componente verbal, 1x/dia sem slot' -- mecanizado só o cast livre 1x/dia.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5509,6 +5564,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5573,6 +5629,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5653,6 +5710,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5741,6 +5799,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -5824,6 +5883,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6089,6 +6149,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6333,6 +6394,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6385,6 +6447,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6451,6 +6514,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6524,6 +6588,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6604,6 +6669,7 @@
     ],
     "spellGrantsNote": "Guiding Whispers (Channeler, nv3) — cantrip conhecido, alcance 60ft não modelado. Spiritual Manifestation (Empowered Channeling, nv6) — Spirit Guardians sempre preparada; nuance de 1 conjuração grátis por descanso longo sem gasto de espaço não modelada (resolveSpellGrants não suporta prepared+uses combinados hoje).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6673,6 +6739,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6773,6 +6840,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6836,6 +6904,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6893,6 +6962,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -6945,6 +7015,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -7065,6 +7136,7 @@
     ],
     "spellGrantsNote": "Magias de Conjuração grátis no grimório a cada novo nível de espaço de magia — concessão inata copiada literal do 5etools (additionalSpells).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -7157,6 +7229,7 @@
     ],
     "spellGrantsNote": "Peacebringer (nível 7): fonte usa wrapper 'rest' (não 'daily') pra dizer '1x por descanso curto OU longo' -- resolver já é agnóstico ao nome do wrapper, só olha a chave numérica dentro dele, então '1' vira dailyUses:1 igual sempre. Método precisa ser 'innate' (não 'prepared') -- o texto diz 'cast without expending a spell slot', que só o innate representa; prepared usaria slot normal, perdendo o benefício real da feature.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -7298,6 +7371,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -7379,6 +7453,7 @@
     ],
     "spellGrantsNote": "'Se já souber, aprende outra magia de Feiticeiro à escolha' fica textual (sem mecanismo condicional).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -7507,6 +7582,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -7817,6 +7893,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -7888,6 +7965,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -7960,6 +8038,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -8048,6 +8127,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -8127,6 +8207,7 @@
     ],
     "spellGrantsNote": "Thaumaturgy vem junto do texto de Draconic Gift (nível 3), não é uma feature separada -- guardado aqui em vez de virar trait de novo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -8212,6 +8293,7 @@
     ],
     "spellGrantsNote": "Thaumaturgy vem junto do texto de Draconic Gift (nível 3), não é uma feature separada -- guardado aqui em vez de virar trait de novo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -8289,6 +8371,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -8402,6 +8485,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -8499,6 +8583,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -8616,6 +8701,7 @@
     ],
     "spellGrantsNote": "Magias de Encantamento grátis no grimório a cada novo nível de espaço de magia — concessão inata copiada literal do 5etools (additionalSpells).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9013,6 +9099,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9104,6 +9191,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -9201,6 +9289,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9299,6 +9388,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9400,6 +9490,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9498,6 +9589,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -9604,6 +9696,7 @@
     ],
     "spellGrantsNote": "Conjure Elemental fica restrito a dano frio pelo texto (não representável no grant simples). Wall of Ice (nível 18) também vem 'sempre preparada, sem componente material' no texto -- só a parte '1x sem slot/dia' foi mecanizada.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9683,6 +9776,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9775,6 +9869,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -9849,6 +9944,7 @@
     ],
     "spellGrantsNote": "Circle of Mortality — Spare the Dying conhecida; alcance 30ft + ação bônus não modelados. Máximo de cura em alvo a 0 PV não modelado (mesma categoria de Supreme Healing).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -9935,6 +10031,7 @@
     ],
     "spellGrantsNote": "Return to Life — Spare the Dying conhecida; ação bônus não modelada. Cura máxima em alvo a 0 PV não modelada (mesma categoria de Supreme Healing).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10010,6 +10107,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -10100,6 +10198,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10180,6 +10279,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10301,6 +10401,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10419,6 +10520,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10503,6 +10605,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10608,6 +10711,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10660,6 +10764,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -10999,6 +11104,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -11088,6 +11194,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -11200,6 +11307,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -11298,6 +11406,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -11364,6 +11473,7 @@
     "spellGrants": null,
     "spellGrantsNote": "Natural Attunement (nível 2): escolhe 1 de 7 listas de leyline (Arctic/Coast/Desert/Forest/Grassland/Mountain/Swamp, 5 magias cada, sempre preparadas sem ocupar espaço) — mas a escolha é RE-FEITA a cada descanso curto/preparo diário, não fixa na criação. Não há mecanismo pra 'trocar lista ativa dinamicamente' no banco (mais complexo que os casos já resolvidos de 'escolha fixa entre N grupos', ex: Strixhaven Initiate/Initiate of High Sorcery). Também há Counterspell/Dispel Magic 1x/dia grátis a partir do nível 10 (Biorhythm/feature relacionada), igual em todas as 7 listas. Não modelado — pendência documentada, mesma categoria do Rune Shaper (BGG).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -11466,6 +11576,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -11555,6 +11666,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -11644,6 +11756,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -11739,6 +11852,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -11849,6 +11963,7 @@
     ],
     "spellGrantsNote": "'Doesn't count against spells/cantrips known' = método prepared (mesmo tratamento já usado pra magia de domínio de Clérigo), não known. Escolha diária de fase lunar (qual coluna fica ativa pro cast grátis) fica só descritiva no texto da feature, sem schema pra 'trocar modo a cada descanso'.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -11976,6 +12091,7 @@
     ],
     "spellGrantsNote": "'Doesn't count against spells/cantrips known' = método prepared (mesmo tratamento já usado pra magia de domínio de Clérigo), não known. Escolha diária de fase lunar (qual coluna fica ativa pro cast grátis) fica só descritiva no texto da feature, sem schema pra 'trocar modo a cada descanso'.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12066,6 +12182,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12133,6 +12250,7 @@
     ],
     "spellGrantsNote": "'Se já souber Mending, aprende outro truque de Mago à escolha' fica só no texto (sem mecanismo condicional). Proficiência de 3 ferramentas de artesão à escolha (Arcane Artisan) também fica textual -- subclasse só suporta grant FIXO de ferramenta, sem escolha.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12187,6 +12305,90 @@
     "spellProgression": null
   },
   {
+    "name": "Mestre Samurai",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "parentClass": "Samurai X",
+    "classIdentifier": "samurai-x",
+    "armor": [],
+    "weapons": [],
+    "skills": [],
+    "skillChoice": null,
+    "tools": [],
+    "toolChoice": null,
+    "description": "<p>O arquétipo Mestre Samurai foca no desenvolvimento da mestria nas artes marciais com uso de armas de combate corpo-a-corpo ou a distância. Este treinamento intensivo garante ao Samurai maiores habilidades quando estiver usando as armas preferidas pela Especialidade Marcial, transformando o guerreiro em um indivíduo mais mortal.</p>",
+    "spellChoices": [],
+    "spellGrants": null,
+    "spellGrantsNote": null,
+    "optionalFeatureChoices": [],
+    "itemChoiceGrants": [
+      {
+        "level": 10,
+        "count": 1,
+        "items": [
+          "Arquearia",
+          "Armas Brancas",
+          "Armas de Arremesso",
+          "Defesa"
+        ],
+        "types": [
+          "feat",
+          "optionalFeature"
+        ],
+        "rules": "2014",
+        "label": "Especialidade Marcial Adicional"
+      }
+    ],
+    "features": [
+      {
+        "level": 3,
+        "name": "Especialidade Aprimorada",
+        "description": "A partir do 3º nível, sua Especialidade Marcial escolhida adquire um bônus adicional: +1 nas jogadas de ataque (se a Especialidade for Arquearia, Armas Brancas ou Armas de Arremesso) ou +1 na CA (se a Especialidade for Defesa).\n\nAo atingir o 13º nível, este bônus é substituído: +2 no dano (pra Especialidades de arma) ou +2 na CA (pra Defesa).\n\n(Automação pendente: esse bônus depende de QUAL Especialidade Marcial a ficha já tem escolhida -- vai ser aplicado por um hook próprio do módulo numa etapa seguinte, igual Armas Brancas/Armas de Arremesso.)",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 7,
+        "name": "Disciplina Mental",
+        "description": "A partir do 7º nível, você atinge um nível de concentração e disciplina mental que o permite se sobressair na frente de seu inimigo. Quando iniciado um combate você recebe um bônus +5 na jogada de iniciativa.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 10,
+        "name": "Especialidade Marcial Adicional",
+        "description": "No 10º nível, você pode escolher uma segunda Especialidade Marcial da sua característica de classe, fazendo uso da Especialidade Aprimorada de 3º nível (+1 nas jogadas de ataque em caso de Armas ou +1 na CA em caso de Defesa). Ao atingir o 20º nível este bônus aumenta para +2 para Armas ou CA de acordo com a Especialidade Marcial escolhida.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 15,
+        "name": "Ponto Fraco",
+        "description": "A partir do 15º nível, sua experiência em combate permite estudar e descobrir o ponto fraco de seu inimigo em uma observação rápida. Em seu turno, você pode escolher um inimigo que o atacou para entender suas movimentações, você tem vantagem em ataques contra ele. Pode escolher outro inimigo somente após este morrer.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 18,
+        "name": "Maestria em Combate",
+        "description": "No 18º nível, você alcança o ponto mais alto dos conhecimentos marciais aplicados em combate. Você consegue receber golpes direcionando-os para áreas mais protegidas de seu corpo, usando sua reação. O dano de ataques com armas recebido é reduzido em 1d10 + seu modificador de Constituição. Você pode usar esta habilidade um número de vezes igual sua proficiência. Suas cargas voltam após um descanso curto ou longo.",
+        "spellGrants": null,
+        "spellGrantsNote": null,
+        "uses": {
+          "max": "@prof",
+          "recovery": {
+            "sr": "all",
+            "lr": "all"
+          }
+        }
+      }
+    ],
+    "spellcasting": null,
+    "spellProgression": null
+  },
+  {
     "name": "Monster Slayer",
     "source": "XGE",
     "sourceBook": "Xanathar's Guide to Everything",
@@ -12225,6 +12427,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12352,6 +12555,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -12481,6 +12685,7 @@
     ],
     "spellGrantsNote": "Magias de Necromancia grátis no grimório a cada novo nível de espaço de magia, Find Familiar grátis no nível 3, Animate Dead sempre preparada e conjurável 1x/dia sem gastar espaço a partir do nível 6 (Undead Thralls) — concessão inata copiada literal do 5etools (additionalSpells).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12584,6 +12789,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12695,6 +12901,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12806,6 +13013,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12896,6 +13104,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -12999,6 +13208,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13116,6 +13326,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13221,6 +13432,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13338,6 +13550,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13434,6 +13647,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13545,6 +13759,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13629,6 +13844,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13760,6 +13976,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13850,6 +14067,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -13961,6 +14179,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14072,6 +14291,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14162,6 +14382,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14261,6 +14482,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -14340,6 +14562,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -14430,6 +14653,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14489,6 +14713,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14548,6 +14773,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14612,6 +14838,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14664,6 +14891,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14739,6 +14967,7 @@
     ],
     "spellGrantsNote": "Giant Power (nível 3): truque à escolha entre druidcraft/thaumaturgy, Sabedoria — texto completo do resto da feature (idioma Giant, Giant's Havoc) fica só descritivo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14798,6 +15027,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14863,6 +15093,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -14929,6 +15160,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15016,6 +15248,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15091,6 +15324,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15150,6 +15384,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15202,6 +15437,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15299,6 +15535,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15364,6 +15601,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15460,6 +15698,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -15539,6 +15778,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15623,6 +15863,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15729,6 +15970,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15833,6 +16075,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -15972,6 +16215,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16101,6 +16345,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16193,6 +16438,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16297,6 +16543,7 @@
     ],
     "spellGrantsNote": "Rocborne Magic: cada magia conta como de ranger mas não conta contra o total conhecido -- mesma semântica de 'known' já usada.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16351,6 +16598,83 @@
     "spellProgression": null
   },
   {
+    "name": "Ronin",
+    "source": "HBSamuraiX",
+    "sourceBook": "Samurai (Classe) e Subclasses",
+    "tier": "homebrew",
+    "rules": "2014",
+    "parentClass": "Samurai X",
+    "classIdentifier": "samurai-x",
+    "armor": [],
+    "weapons": [],
+    "skills": [],
+    "skillChoice": null,
+    "tools": [],
+    "toolChoice": null,
+    "description": "<p>Um Ronin é um Samurai que não segue a um daimyo, ou seja, que não possui um mestre. É considerado a mais extensa e profunda forma de penitência de um guerreiro samurai, pois além de não mais possuir o direito de ter um mestre para seguir, os ronins não podem ceifar a própria vida através do seppuku, uma ação vista como restauradora da honra, estando eles presos a uma vida de uma inominável desonra, não possuindo, portanto, um sentido para sua existência.</p><p>Ao escolher este arquétipo defina com seu Mestre os motivos que o levaram a perder seu daimyo e seguir preso nesta categoria.</p>",
+    "spellChoices": [],
+    "spellGrants": null,
+    "spellGrantsNote": null,
+    "optionalFeatureChoices": [],
+    "itemChoiceGrants": [
+      {
+        "level": 18,
+        "count": 1,
+        "items": [
+          "Arquearia",
+          "Armas Brancas",
+          "Armas de Arremesso",
+          "Defesa"
+        ],
+        "types": [
+          "feat",
+          "optionalFeature"
+        ],
+        "rules": "2014",
+        "label": "Domínio da Emoção — Habilidade Marcial"
+      }
+    ],
+    "features": [
+      {
+        "level": 3,
+        "name": "Vida Sem Sentido",
+        "description": "Sem um motivo para viver, o Ronin se entrega ao combate despreocupado, já que a morte será uma libertação. No 3º nível, você pode jogar de lado toda precaução defensiva para atacar com fúria desesperada. Quando você realiza seu primeiro ataque no seu turno, você pode decidir atacar de forma imprudente. Fazer isso lhe dá vantagem nas jogadas de ataque corpo a corpo usando Força durante este turno, mas as jogadas de ataque contra você têm vantagem até o seu próximo turno.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 7,
+        "name": "Afogar as Mágoas",
+        "description": "Em uma briga de taverna, enquanto embriagado você descobriu um novo estilo de combate muito eficiente. No 7º nível, sempre que ficar embriagado com pelo menos uma garrafa de bebida alcoólica você adiciona seu modificador de constituição em sua CA.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 10,
+        "name": "Sem Medo da Morte",
+        "description": "Sua vida sem sentido lhe deu coragem para enfrentar qualquer mal. No 10º nível, seu paradigma interno lhe dá a habilidade de ser imune à condição amedrontado e lhe concede vantagem nos ataques realizados contra criaturas que possuam ações que possam gerar esta condição.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 15,
+        "name": "Embreagues Indolor",
+        "description": "No 15º nível, quando embriagado com pelo menos uma garrafa de bebida alcoólica, além do bônus em sua CA concedido pela característica Afogar as Mágoas, você se torna resistente à dor e pode recuperar pontos de vida jogando um número de d6+1 igual ao seu modificador de constituição. Ao atingir o 18º nível seus d6+1 se tornam d8+1.\n\nUma vez que você use essa característica, você precisa terminar um descanso curto ou longo para usá-la de novo.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      },
+      {
+        "level": 18,
+        "name": "Domínio da Emoção",
+        "description": "No 18º nível, você atinge o pleno controle emocional e decide aceitar sua condição de Ronin para o resto de seus dias. As habilidades Afogar as Mágoas e Embreagues Indolor não exigem mais que você esteja embriagado ou consuma bebidas alcoólicas. Você também consegue aprender uma nova Especialidade Marcial.",
+        "spellGrants": null,
+        "spellGrantsNote": null
+      }
+    ],
+    "spellcasting": null,
+    "spellProgression": null
+  },
+  {
     "name": "Rune Knight",
     "source": "TCE",
     "sourceBook": "Tasha's Cauldron of Everything",
@@ -16381,6 +16705,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16487,6 +16812,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16553,6 +16879,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -16631,6 +16958,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -16696,6 +17024,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -16761,6 +17090,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -16833,6 +17163,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -16892,6 +17223,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -16959,6 +17291,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -17033,6 +17366,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -17100,6 +17434,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -17190,6 +17525,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17257,6 +17593,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17324,6 +17661,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -17424,6 +17762,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17491,6 +17830,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17583,6 +17923,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17689,6 +18030,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17821,6 +18163,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17899,6 +18242,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -17971,6 +18315,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -18067,6 +18412,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -18139,6 +18485,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -18251,6 +18598,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -18322,6 +18670,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -18387,6 +18736,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -18485,6 +18835,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -18582,6 +18933,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -18686,6 +19038,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -18791,6 +19144,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -18901,6 +19255,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19079,6 +19434,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19188,6 +19544,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19277,6 +19634,7 @@
     ],
     "spellGrantsNote": "Concessão inata copiada literal do 5etools (additionalSpells) — ver traço narrativo correspondente pro texto completo.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19374,6 +19732,7 @@
     ],
     "spellGrantsNote": "Expanded Spell List (nível 1) -- fonte usa 'expanded' (mecanismo não implementado, mesma pendência arquitetural do XGE/SCAG/Humblewood), chaves 's1'-'s5' (nível de magia) traduzidas pro nível de personagem em que o Bruxo alcança aquele nível de espaço (1/3/5/7/9, mesma tradução já usada em The Undead do VRGR/RHW) e tratadas como concessão direta 'prepared' -- aproximação pragmática, não 100% fiel (não filtra 'só se a classe já tiver conjuração', mas Bruxo é garantido pela subclasse).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19452,6 +19811,7 @@
     "spellGrants": null,
     "spellGrantsNote": "Expanded Spell List (nível 1) -- mecanismo 'expanded' nunca implementado em resolveGrants.js (confirmado ao vivo no XGE/lote 17 e no SCAG/lote 26, zero advancement gerada), mesma pendência arquitetural. Ao contrário de The Undead (VRGR/RHW, lotes 30/33) onde apliquei o workaround pragmático de tratar como concessão direta, aqui a fonte usa chaves numéricas SEM o prefixo 's' (\"1\"-\"5\") em vez de \"s1\"-\"s5\", ambíguo se é nível de magia ou de personagem -- optei por não arriscar um mapeamento errado, documentado como pendência em vez de aproximado.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19564,6 +19924,7 @@
     ],
     "spellGrantsNote": "Expanded Spell List (mesmo padrão de The Fiend/The Great Old One -- adiciona à lista do Bruxo, jogador ainda escolhe/gasta magia conhecida normal).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19664,6 +20025,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -19729,6 +20091,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -19788,6 +20151,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -19919,6 +20283,7 @@
     ],
     "spellGrantsNote": "Magias de Transmutação grátis no grimório a cada novo nível de espaço de magia, Alter Self (nível 3) e Polymorph (nível 10) sempre preparadas e conjuráveis 1x sem gastar espaço por descanso longo — concessão inata copiada literal do 5etools (additionalSpells).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -20035,6 +20400,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -20117,6 +20483,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -20205,6 +20572,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -20320,6 +20688,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -20478,6 +20847,7 @@
     ],
     "spellGrantsNote": "Escolha de UM domínio de Clérigo (Life/Light/Trickery/War) entre os 4 — ver texto de Vestige Spells. Concessão inata copiada literal do 5etools (additionalSpells).",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -20549,6 +20919,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -20639,6 +21010,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -20734,6 +21106,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -20800,6 +21173,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 2,
@@ -20863,6 +21237,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -20960,6 +21335,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21047,6 +21423,7 @@
     ],
     "spellGrantsNote": "Stabilizing Focus (nível 6) fica de fora do spellGrants -- a fonte usa additionalSpells.innate SEM wrapper de usos, o que o resolver trataria como 'à vontade', mas o texto deixa claro que o custo de verdade é gastar Focus Points (recurso da classe) -- mecanizar geraria grant errado.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21121,6 +21498,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21208,6 +21586,7 @@
     ],
     "spellGrantsNote": "Lista de magia disponível é a do Sorcerer (não Wizard); truques/magias preparadas conforme a tabela de progressão 1/3 conjurador própria da subclasse (ver `spellcasting`), cantripProgression/preparedSpellsProgression copiados do 5etools mas não resolvidos aqui — mesma política de spellGrants do resto do banco.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21270,6 +21649,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21328,6 +21708,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21422,6 +21803,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21500,6 +21882,7 @@
     ],
     "spellGrantsNote": "Spare the Dying (6, 'se já não souber') e Etherealness (17, 1x/descanso longo) mecanizados; gentle repose/see invisibility (6, custam 2 ki) ficam textuais -- custo de recurso da classe, não grátis.",
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21571,6 +21954,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21654,6 +22038,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21737,6 +22122,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21796,6 +22182,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21865,6 +22252,7 @@
         }
       }
     ],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21924,6 +22312,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -21976,6 +22365,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -22041,6 +22431,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -22099,6 +22490,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -22151,6 +22543,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 1,
@@ -22216,6 +22609,7 @@
     "spellGrants": null,
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -22307,6 +22701,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
@@ -22385,6 +22780,7 @@
     ],
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
+    "itemChoiceGrants": [],
     "features": [
       {
         "level": 3,
