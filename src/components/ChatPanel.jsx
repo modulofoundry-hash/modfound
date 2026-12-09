@@ -37,6 +37,8 @@ function describeRequest(request) {
       return `Ataque: ${request.itemName}`;
     case "sneakAttack":
       return "Ataque Furtivo";
+    case "initiative":
+      return "Iniciativa";
     case "deathSave":
       return "Resistência contra a Morte";
     case "formula":

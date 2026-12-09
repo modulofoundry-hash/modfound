@@ -83,7 +83,10 @@ export function ClassesInput({
   }
 
   function addRow() {
-    onChange([...classes, { name: "", subclass: "", level: 1, hpRolls: [] }]);
+    // Nível 0 até escolher a classe desta linha -- zerado, não 1, pra não
+    // contar como nível de verdade enquanto a linha ainda está vazia (mesmo
+    // fix do app, ver addRow em ClassesInput.js).
+    onChange([...classes, { name: "", subclass: "", level: 0, hpRolls: [] }]);
   }
 
   // Diminuir o nível abaixo de `subclassLevel` precisa limpar a subclasse já

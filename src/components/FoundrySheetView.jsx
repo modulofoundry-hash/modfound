@@ -1600,7 +1600,7 @@ const EDITABLE_KEYS = [
   "name", "alignment", "inspiration", "hp", "hpAuto", "ac", "acAuto", "abilities",
   "senses", "size", "toolProficiencies", "languages", "skillProficiencies", "skillExpertise",
   "currency", "equipment", "feats", "spells",
-  "personality", "appearance", "notes",
+  "personality", "appearance", "notes", "imageUrl",
   // Achado ao vivo portando FeatGrants pra cá (Lote 52, nov/2026): sem essas
   // 2 chaves, escolher resistência/perícia/ferramenta de um talento aqui
   // aplicava certo na UI mas "Salvar" descartava silenciosamente --
@@ -1847,6 +1847,20 @@ export function FoundrySheetView({ character, onSave, profileId }) {
   // Regra oficial: 20 natural = volta com 1 PV; 1 natural conta como 2
   // falhas; 3 sucessos estabiliza (zera os dois); 3 falhas = morreu (fica
   // nos 3, não zera sozinho -- só reseta de novo quando o PV subir).
+  // Iniciativa clicável (badge do cabeçalho, só no modo visualização) --
+  // mesmo padrão de Ataque Furtivo/Resistência contra a Morte: d20+mod
+  // calculado 100% no navegador, manda só pro chat GERAL (o chat individual
+  // da ficha filtra de propósito rolagens locais, ver chatMessages.js).
+  function rollInitiative() {
+    sendLocalRoll(profileId, {
+      sourceId: character.id,
+      authorName: character.name,
+      request: { type: "initiative" },
+      result: toChatD20Result(rollD20(initiative, advantageMode)),
+      visibility,
+    });
+  }
+
   function rollDeathSave() {
     if (!onSave) return;
     const roll = rollDeathSaveD20(advantageMode);
@@ -1989,8 +2003,25 @@ export function FoundrySheetView({ character, onSave, profileId }) {
             <span className="foundry-sheet-badge-label">Proficiência</span>
           </div>
           <div className="foundry-sheet-badge">
-            <span className="foundry-sheet-badge-value">{fmtMod(initiative)}</span>
-            <span className="foundry-sheet-badge-label">Iniciativa</span>
+            {!editing ? (
+              <>
+                <span
+                  className="foundry-sheet-badge-value foundry-sheet-badge-value-clickable"
+                  onClick={rollInitiative}
+                  title="Rolar Iniciativa"
+                >
+                  {fmtMod(initiative)}
+                </span>
+                <span className="foundry-sheet-badge-label foundry-sheet-badge-label-clickable" onClick={rollInitiative} title="Rolar Iniciativa">
+                  Iniciativa
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="foundry-sheet-badge-value">{fmtMod(initiative)}</span>
+                <span className="foundry-sheet-badge-label">Iniciativa</span>
+              </>
+            )}
           </div>
           <div className="foundry-sheet-badge" title={raceMatch ? undefined : "Escolha uma raça pra saber o deslocamento"}>
             <span className="foundry-sheet-badge-value">{formatSpeed(speed) ?? "—"}</span>

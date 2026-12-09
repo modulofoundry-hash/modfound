@@ -5,8 +5,9 @@ import { StepRaca } from "./wizard/StepRaca";
 import { StepAntecedente } from "./wizard/StepAntecedente";
 import { ClassesInput } from "./ClassesInput";
 import { StepAtributos } from "./wizard/StepAtributos";
-import { StepMelhorias } from "./wizard/StepMelhorias";
+import { StepMelhorias, CHIP_DEFS } from "./wizard/StepMelhorias";
 import { StepEscolhasDeClasse } from "./wizard/StepEscolhasDeClasse";
+import { CLASS_CHOICE_CATEGORY_LABELS } from "../utils/classChoiceLabels";
 import { StepMaestriaDeArma } from "./wizard/StepMaestriaDeArma";
 import { StepProficienciaDeArma } from "./wizard/StepProficienciaDeArma";
 import { StepAnimalEnhancement } from "./wizard/StepAnimalEnhancement";
@@ -20,6 +21,7 @@ import { FeatsInput } from "./FeatsInput";
 import featsData from "../data/content/feats.json";
 import optionalFeaturesData from "../data/content/optionalfeatures.json";
 import equipmentData from "../data/content/equipment.json";
+import spellsData from "../data/content/spells.json";
 import { computeArmorClass } from "../utils/computeArmorClass";
 import { computeHitPoints } from "../utils/computeHitPoints";
 import { useCharacterAppliers } from "../hooks/useCharacterAppliers";
@@ -34,8 +36,13 @@ import { weaponProficiencySlots } from "../utils/weaponProficiency";
 import { useAnimalEnhancementChoices } from "../hooks/useAnimalEnhancementChoices";
 import { animalEnhancementSlots, reversedAnimalEnhancementChoices } from "../utils/animalEnhancement";
 import { resolveClassMatches } from "../schema/resolveClassMatches";
-import { computeGrantedSpells, computeSubclassSpellChoices, computeFeatSpellChoices } from "../schema/grantedSpells";
-import { hasActiveSpellcasting } from "../schema/spellProgression";
+import {
+  computeGrantedSpells,
+  computeSubclassSpellChoices,
+  computeFeatSpellChoices,
+  computeOptionalFeatureSpellChoices,
+} from "../schema/grantedSpells";
+import { hasActiveSpellcasting, spellProgressionForCharacter, isCantripName } from "../schema/spellProgression";
 import racesData from "../data/content/races.json";
 import backgroundsData from "../data/content/backgrounds.json";
 import classesData from "../data/content/classes.json";
@@ -284,6 +291,129 @@ export function classChoiceSlots(character, classMatches, featsData = [], backgr
   return slots;
 }
 
+// Porta 1:1 do app (CharacterCreationWizard.js) -- faltava aqui no site: um
+// Fighter nível 3 (ou qualquer classe que já libera subclasse) concluía sem
+// nenhuma subclasse escolhida.
+export function missingSubclassSlots(character, classMatches) {
+  return character.classes
+    .map((row, index) => ({ row, index }))
+    .filter(({ row, index }) => row.name && !row.subclass && (row.level ?? 1) >= (classMatches[index]?.classData?.subclassLevel ?? Infinity));
+}
+
+// As funções `*Slots` acima devolvem TODO slot elegível (não só o que falta
+// escolher) -- servem tanto pra desenhar a etapa (que mostra escolhas já
+// feitas pra revisão/edição, ver StepMelhorias/StepEscolhasDeClasse/etc)
+// quanto pro `conditional` de STEP_DEFS (decide SE a etapa existe, não se já
+// terminou). Pra bloquear "Concluir" precisa de uma segunda rodada,
+// cruzando contra o que já foi escolhido de verdade -- mesmo padrão de
+// `missingSubclassSlots` acima.
+function missingAbilityImprovementSlots(character, classMatches) {
+  return abilityImprovementSlots(character, classMatches).filter((slot) => {
+    const improvement = character.abilityImprovements.find((i) => i.classIndex === slot.classIndex && i.level === slot.level);
+    if (!improvement?.choice) return true;
+    if (improvement.choice === "feat") return !improvement.feat;
+    const chips = CHIP_DEFS[improvement.choice] ?? [];
+    return !chips.every((c) => improvement.assignments?.[c.id]);
+  });
+}
+
+// Um "slot" de classChoiceSlots é um CARD (classe+categoria) com `count`
+// picks -- duas classes diferentes (multiclasse) podem conceder a MESMA
+// categoria, então o que importa pra completude é o TOTAL por categoria
+// (soma de todos os cards), comparado contra quantos `classChoices` já
+// existem daquela categoria -- não cada card isolado.
+function missingClassChoiceSlots(character, classMatches, featsData, backgroundsData) {
+  const slots = classChoiceSlots(character, classMatches, featsData, backgroundsData);
+  const requiredByCategory = new Map();
+  for (const slot of slots) {
+    requiredByCategory.set(slot.category, (requiredByCategory.get(slot.category) ?? 0) + slot.count);
+  }
+  const missing = [];
+  for (const [category, required] of requiredByCategory) {
+    const chosen = (character.classChoices ?? []).filter((c) => c.category === category).length;
+    if (chosen < required) missing.push({ category, required, chosen, label: CLASS_CHOICE_CATEGORY_LABELS[category] ?? category });
+  }
+  return missing;
+}
+
+function missingWeaponProficiencySlots(character, raceData, featsData) {
+  return weaponProficiencySlots(character, raceData, featsData).filter(
+    (slot) => (character.weaponProficiencies ?? []).filter((c) => c.sourceKey === slot.sourceKey).length < slot.count,
+  );
+}
+
+function missingWeaponMasterySlots(character, classMatches, featsData) {
+  return weaponMasterySlots(character, classMatches, featsData).filter(
+    (slot) => (character.weaponMasteryChoices ?? []).filter((c) => c.sourceKey === slot.sourceKey).length < slot.count,
+  );
+}
+
+function missingAnimalEnhancementSlots(character) {
+  return animalEnhancementSlots(character).filter(
+    (slot) => !(character.animalEnhancementChoices ?? []).some((c) => c.slotKey === slot.slotKey),
+  );
+}
+
+// Só os tetos numéricos bem-definidos (truque/conhecida/preparada vs
+// `spellProgressionForCharacter`, mesma conta exibida em StepMagias.jsx).
+// Os pickers de escolha (subclasse/talento/escolha de classe) são cobertos
+// à parte por `missingSpellChoiceSlots`, abaixo.
+function missingSpellCaps(character, classMatches) {
+  if (!hasActiveSpellcasting(character, classMatches)) return false;
+  const caps = spellProgressionForCharacter(character, classMatches);
+  const classSpells = character.spells.filter((s) => !s.bonus);
+  const cantripCount = classSpells.filter((s) => isCantripName(s.name, spellsData)).length;
+  const knownCount = classSpells.length - cantripCount;
+  const preparedCount = classSpells.filter((s) => s.prepared && !isCantripName(s.name, spellsData)).length;
+  const combinedActiveCap = (caps.spellsKnown ?? 0) + (caps.maxPrepared ?? 0);
+  if (caps.hasWizard) {
+    return cantripCount < caps.cantripsKnown || knownCount < (caps.spellbookSize ?? 0) || preparedCount < (caps.maxPrepared ?? 0);
+  }
+  return cantripCount < caps.cantripsKnown || knownCount < combinedActiveCap;
+}
+
+// Cobre o gap dos pickers de escolha (subclasse/talento/escolha de classe,
+// ver StepMagias.jsx `subclassSpellChoices`/`featSpellChoices`/
+// `classChoiceSpellChoices`) -- `character.spells` não marca DE QUAL escolha
+// cada magia bônus veio, então conta por pertencer ao POOL da escolha
+// (`s.bonus && choice.pool.includes(s.name)`), mesmo critério que a própria
+// UI já usa pra mostrar "X/N escolhidas" em cada card (`chosenForScoped` em
+// StepMagias.jsx). Risco aceito: pools de cards diferentes da MESMA fonte
+// podem se sobrepor (ex: nível 3 x nível 5 de uma subclasse), podendo
+// contar a mesma magia pros dois -- mesma tolerância que a UI já tem, não é
+// pior que o que já existia.
+function missingSpellChoiceSlots(character, classMatches, featsData, optionalFeaturesData) {
+  const choices = [
+    ...computeSubclassSpellChoices(character, classMatches),
+    ...computeFeatSpellChoices(character, featsData),
+    ...computeOptionalFeatureSpellChoices(character, optionalFeaturesData),
+  ];
+  return choices.filter(
+    (choice) => (character.spells ?? []).filter((s) => s.bonus && choice.pool.includes(s.name)).length < choice.count,
+  );
+}
+
+// Mesma limitação aceita acima pra Magias, aplicada a Idiomas:
+// `character.languages` é um array achatado sem distinguir idioma FIXO
+// (Raça/Antecedente/padrão 2024 "Common") de escolha LIVRE (`languageChoice`,
+// ChoicePicker em StepIdiomas.jsx) -- sem tag de origem, não dá pra saber com
+// certeza QUAL escolha falta. Em vez disso, compara o TOTAL esperado (fixo
+// deduplicado + N de escolha livre de cada fonte) contra o total que já
+// existe. Risco aceito: se o jogador escolher de propósito um idioma que já
+// é fixo (raro, o picker não impede), o total fica menor que o esperado por
+// dedup mesmo a escolha tendo sido "feita" -- mesmo espírito de tolerância
+// do bloco de Magias acima.
+function missingLanguageSlots(character, raceMatch, backgroundMatch, rulesMode) {
+  const fixed = new Set();
+  for (const matched of [raceMatch, backgroundMatch]) {
+    for (const lang of (matched?.languages ?? "").split(",").map((l) => l.trim()).filter(Boolean)) fixed.add(lang);
+  }
+  if (rulesMode === "2024") fixed.add("Common");
+  const choiceCount =
+    (raceMatch?.languageChoice?.count ?? 0) + (backgroundMatch?.languageChoice?.count ?? 0) + (rulesMode === "2024" ? 2 : 0);
+  return Math.max(0, fixed.size + choiceCount - (character.languages?.length ?? 0));
+}
+
 // Definição de cada etapa: `title`/`blurb` são o texto explicativo mostrado no
 // topo da etapa (pedido do usuário: toda etapa avisa o que ela é).
 // `conditional` (opcional) esconde a etapa quando a função retornar falso —
@@ -480,7 +610,10 @@ function summaryRows(character, targetLevel, ac, hp) {
 
   return [
     ["Regras", character.rulesMode ? (character.rulesMode === "2014" ? "2014" : "2024") : null],
-    ["Nível", targetLevel || null],
+    // Nível fica "—" (igual a Classe acima) enquanto nenhuma classe foi
+    // escolhida -- sem isso mostrava "Nível: 1" fantasma desde o início do
+    // wizard, antes de qualquer classe existir.
+    ["Nível", hasClass ? targetLevel : null],
     ["Raça", character.race || null],
     ["Antecedente", character.background || null],
     ["Classe", classSummary || null],
@@ -632,6 +765,24 @@ export function CharacterCreationWizard({ initialValue, onSubmit, onCancel }) {
   // concluir sem nome (não aparece logo de cara, incomodaria à toa em toda
   // etapa final) -- some sozinho assim que o campo Nome deixa de ficar vazio.
   const [nameRequiredError, setNameRequiredError] = useState(false);
+  // Mesmo fix do app (CharacterCreationWizard.js) -- faltava aqui no site:
+  // concluía com `classes: [{name: ""}]`, nenhuma classe escolhida de verdade.
+  const [classRequiredError, setClassRequiredError] = useState(false);
+  const [raceRequiredError, setRaceRequiredError] = useState(false);
+  const [backgroundRequiredError, setBackgroundRequiredError] = useState(false);
+  // Faltava no site (existia só no app): subclasse já disponível no nível
+  // atual, mas ainda não escolhida.
+  const [subclassRequiredError, setSubclassRequiredError] = useState(false);
+  // Lote 3/4 -- mesmo padrão acima, 1 estado por etapa condicional que tem
+  // conceito real de "slot ainda vazio" (ver missing*Slots acima).
+  const [abilityImprovementRequiredError, setAbilityImprovementRequiredError] = useState(false);
+  const [classChoiceRequiredError, setClassChoiceRequiredError] = useState(false);
+  const [weaponProficiencyRequiredError, setWeaponProficiencyRequiredError] = useState(false);
+  const [weaponMasteryRequiredError, setWeaponMasteryRequiredError] = useState(false);
+  const [animalEnhancementRequiredError, setAnimalEnhancementRequiredError] = useState(false);
+  const [languageRequiredError, setLanguageRequiredError] = useState(false);
+  const [featRequiredError, setFeatRequiredError] = useState(false);
+  const [spellRequiredError, setSpellRequiredError] = useState(false);
   const [spellBrowserOpen, setSpellBrowserOpen] = useState(false);
 
   // Classe é a única coisa filtrada de verdade por edição -- mas só quando
@@ -980,13 +1131,90 @@ export function CharacterCreationWizard({ initialValue, onSubmit, onCancel }) {
       goTo(visibleSteps.findIndex((s) => s.key === "identidade"));
       return;
     }
+    if (!character.race) {
+      setRaceRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "raca"));
+      return;
+    }
+    if (!character.background) {
+      setBackgroundRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "antecedente"));
+      return;
+    }
+    // Precisa de pelo menos 1 classe escolhida (com nível definido) -- sem
+    // isso o personagem concluía com `classes: [{name: ""}]` e um nível
+    // fantasma (a linha nunca escolhida ainda contava no total de nível, ver
+    // filtro abaixo). Mesma linha cobre uma linha de multiclasse com classe
+    // escolhida mas nível ainda em 0 (ver addRow em ClassesInput.jsx).
+    if (!character.classes.some((c) => c.name) || character.classes.some((c) => c.name && (!c.level || c.level < 1))) {
+      setClassRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "classes"));
+      return;
+    }
+    // Faltava aqui no site (existia só no app) -- subclasse já disponível
+    // no nível atual (ex: Fighter nível 3), mas ainda não escolhida.
+    if (missingSubclassSlots(character, classMatches).length > 0) {
+      setSubclassRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "classes"));
+      return;
+    }
+    if (missingAbilityImprovementSlots(character, classMatches).length > 0) {
+      setAbilityImprovementRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "melhorias"));
+      return;
+    }
+    if (missingClassChoiceSlots(character, classMatches, featsData, backgroundsData).length > 0) {
+      setClassChoiceRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "escolhas"));
+      return;
+    }
+    if (missingWeaponProficiencySlots(character, racesData, featsData).length > 0) {
+      setWeaponProficiencyRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "proficiencia"));
+      return;
+    }
+    if (missingWeaponMasterySlots(character, classMatches, featsData).length > 0) {
+      setWeaponMasteryRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "maestria"));
+      return;
+    }
+    if (missingAnimalEnhancementSlots(character).length > 0) {
+      setAnimalEnhancementRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "animalEnhancement"));
+      return;
+    }
+    if (missingLanguageSlots(character, raceMatch, backgroundMatch, character.rulesMode) > 0) {
+      setLanguageRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "idiomas"));
+      return;
+    }
+    // Só a busca LIVRE de talento (openFeatChoiceSlots) -- `featsNeedGrantReview`
+    // fica de fora de propósito: ela é "pegajosa" por design (ver comentário
+    // onde é definida), continua true pra sempre mesmo depois do jogador já
+    // ter aplicado a escolha, então bloquear "Concluir" com ela travaria todo
+    // personagem com talento desse tipo, mesmo já resolvido.
+    if (openFeatChoiceSlots(character, raceMatch, backgroundMatch) > 0) {
+      setFeatRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "feats"));
+      return;
+    }
+    if (
+      missingSpellCaps(character, classMatches) ||
+      missingSpellChoiceSlots(character, classMatches, featsData, optionalFeaturesData).length > 0
+    ) {
+      setSpellRequiredError(true);
+      goTo(visibleSteps.findIndex((s) => s.key === "magias"));
+      return;
+    }
     // Raça com `sizeProgression` (tamanho que muda sozinho com o nível, ex:
     // Verdan) -- recalcula aqui, não só no level-up, porque dá pra criar um
     // personagem já num nível alto direto neste wizard (`ClassesInput`
     // aceita 1-20 de cara) -- sem isso, um Verdan criado já no nível 10
     // nasceria "Pequeno" por engano, tamanho nunca mais recalculado até o
     // próximo level-up. Mesma função usada em LevelUpWizard.jsx.
-    const totalLevel = (character.classes ?? []).reduce((sum, c) => sum + (Number(c.level) || 0), 0);
+    // Filtra por `name` -- uma linha de multiclasse adicionada e depois
+    // esvaziada não deve inflar o nível total.
+    const totalLevel = (character.classes ?? []).filter((c) => c.name).reduce((sum, c) => sum + (Number(c.level) || 0), 0);
     const progressiveSize = resolveProgressiveSize(raceMatch?.sizeProgression, totalLevel);
     onSubmit(progressiveSize ? { ...character, size: progressiveSize } : character);
   }
@@ -1242,6 +1470,68 @@ export function CharacterCreationWizard({ initialValue, onSubmit, onCancel }) {
         {step.key === "identidade" && nameRequiredError && !character.name?.trim() && (
           <p className="error">Dê um nome ao personagem antes de concluir — sem nome, a ficha não sincroniza com o Foundry.</p>
         )}
+        {step.key === "raca" && raceRequiredError && !character.race && (
+          <p className="error">Escolha uma raça antes de concluir — a etapa "Raça" está incompleta.</p>
+        )}
+        {step.key === "antecedente" && backgroundRequiredError && !character.background && (
+          <p className="error">Escolha um antecedente antes de concluir — a etapa "Antecedente" está incompleta.</p>
+        )}
+        {step.key === "classes" &&
+          classRequiredError &&
+          (!character.classes.some((c) => c.name) || character.classes.some((c) => c.name && (!c.level || c.level < 1))) && (
+            <p className="error">Escolha pelo menos uma classe (com nível definido) antes de concluir — a etapa "Classe(s)" está incompleta.</p>
+          )}
+        {step.key === "classes" && subclassRequiredError && missingSubclassSlots(character, classMatches).length > 0 && (
+          <p className="error">
+            Escolha a subclasse de {missingSubclassSlots(character, classMatches).map(({ row }) => row.name).join(", ")} antes de
+            concluir — já disponível no nível atual.
+          </p>
+        )}
+        {step.key === "melhorias" && abilityImprovementRequiredError && missingAbilityImprovementSlots(character, classMatches).length > 0 && (
+          <p className="error">Termine a Melhoria de Atributo (ou talento) pendente antes de concluir — a etapa "Melhorias" está incompleta.</p>
+        )}
+        {step.key === "escolhas" &&
+          classChoiceRequiredError &&
+          missingClassChoiceSlots(character, classMatches, featsData, backgroundsData).length > 0 && (
+            <p className="error">
+              Escolha{" "}
+              {missingClassChoiceSlots(character, classMatches, featsData, backgroundsData)
+                .map((m) => m.label)
+                .join(", ")}{" "}
+              antes de concluir — a etapa "Escolhas" está incompleta.
+            </p>
+          )}
+        {step.key === "proficiencia" &&
+          weaponProficiencyRequiredError &&
+          missingWeaponProficiencySlots(character, racesData, featsData).length > 0 && (
+            <p className="error">Escolha a proficiência com arma pendente antes de concluir — a etapa "Proficiência" está incompleta.</p>
+          )}
+        {step.key === "maestria" && weaponMasteryRequiredError && missingWeaponMasterySlots(character, classMatches, featsData).length > 0 && (
+          <p className="error">Escolha a Weapon Mastery pendente antes de concluir — a etapa "Maestria" está incompleta.</p>
+        )}
+        {step.key === "animalEnhancement" && animalEnhancementRequiredError && missingAnimalEnhancementSlots(character).length > 0 && (
+          <p className="error">Escolha o traço animal pendente antes de concluir — a etapa "Animal Enhancement" está incompleta.</p>
+        )}
+        {step.key === "idiomas" &&
+          languageRequiredError &&
+          missingLanguageSlots(character, raceMatch, backgroundMatch, character.rulesMode) > 0 && (
+            <p className="error">
+              Escolha os idiomas pendentes (concedidos por Raça/Antecedente ou pela regra base do 2024) antes de concluir — a
+              etapa "Idiomas" está incompleta.
+            </p>
+          )}
+        {step.key === "feats" && featRequiredError && openFeatChoiceSlots(character, raceMatch, backgroundMatch) > 0 && (
+          <p className="error">Escolha o talento de escolha livre pendente antes de concluir — a etapa "Feats" está incompleta.</p>
+        )}
+        {step.key === "magias" &&
+          spellRequiredError &&
+          (missingSpellCaps(character, classMatches) ||
+            missingSpellChoiceSlots(character, classMatches, featsData, optionalFeaturesData).length > 0) && (
+            <p className="error">
+              Complete as magias conhecidas/preparadas (truques, magias, preparo e escolhas de subclasse/talento/escolha de
+              classe) antes de concluir — a etapa "Magias" está incompleta.
+            </p>
+          )}
 
         <div className="wizard-step-body">{renderStepBody()}</div>
 
