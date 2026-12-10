@@ -75,7 +75,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Ability Score Improvement",
@@ -317,7 +323,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Adept of the White Robes",
@@ -406,7 +418,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Alert",
@@ -1004,7 +1022,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Blessed Warrior",
@@ -1125,7 +1149,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Bomber",
@@ -1567,7 +1597,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Boon of Fate",
@@ -1648,7 +1684,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Boon of Fortitude",
@@ -1909,7 +1951,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Boon of Poison Mastery",
@@ -1993,7 +2041,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Boon of Revelry",
@@ -2292,7 +2346,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Boon of the Bright Sun",
@@ -2496,7 +2557,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Boon of Truesight",
@@ -3201,7 +3269,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Defense",
@@ -3328,7 +3403,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Divination Adept",
@@ -4148,7 +4230,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Emerald Enclave Fledgling",
@@ -4378,7 +4466,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Fairy Trickster",
@@ -4415,7 +4510,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Familiar Friend",
@@ -4587,7 +4688,13 @@
     "spellGrantsNote": "concedido pela feat, ver texto da description.",
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 2,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Fey-Touched",
@@ -4669,7 +4776,13 @@
     "spellGrantsNote": "concedido pela feat, ver texto da description.",
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 2,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Field Medic",
@@ -4814,7 +4927,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Forest Sage",
@@ -4902,7 +5022,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Gathered Whispers",
@@ -4953,7 +5079,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Genie Magic",
@@ -4991,7 +5123,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Gift of the Chromatic Dragon",
@@ -5018,7 +5156,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Gift of the Gem Dragon",
@@ -5056,7 +5200,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Gift of the Metallic Dragon",
@@ -5102,7 +5252,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Grappler",
@@ -5283,7 +5439,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Greater Mark of Detection",
@@ -5406,7 +5568,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Greater Mark of Healing",
@@ -5447,7 +5615,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Greater Mark of Hospitality",
@@ -5488,7 +5662,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Greater Mark of Making",
@@ -5611,7 +5791,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Greater Mark of Sentinel",
@@ -5775,7 +5961,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Guile of the Cloud Giant",
@@ -5813,7 +6005,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Gunner",
@@ -6925,7 +7123,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Knight of the Crown",
@@ -6963,7 +7167,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Knight of the Rose",
@@ -7001,7 +7211,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Knight of the Sword",
@@ -7039,7 +7255,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Light Bringer",
@@ -7086,7 +7308,14 @@
     "spellGrantsNote": "Fonte também dá 'se já souber Light, aprende outro truque de Clérigo à escolha' como alternativa condicional -- não modelado (caso raro, jogador ainda não teria Light no nível em que pega o talento).",
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Lightly Armored",
@@ -7238,7 +7467,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Lordly Resolve",
@@ -7275,7 +7510,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Lords' Alliance Agent",
@@ -7344,7 +7585,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Lucky",
@@ -7371,7 +7619,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 3,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Lucky",
@@ -7398,7 +7652,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Mage Slayer",
@@ -7462,7 +7722,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Magic Connoisseur",
@@ -8688,7 +8955,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Mark of Shadow",
@@ -9089,7 +9362,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Mobile",
@@ -9329,7 +9608,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Necromancy Adept",
@@ -9494,7 +9779,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Order's Resilience",
@@ -9714,7 +10006,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Plantmender",
@@ -10084,7 +10382,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Purple Dragon Rook",
@@ -10118,7 +10422,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Putrefy",
@@ -10160,7 +10470,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Rebuke",
@@ -10202,7 +10519,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Resilient",
@@ -10381,7 +10705,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Ritual Caster",
@@ -10687,7 +11017,13 @@
     "spellGrantsNote": "concedido pela feat, ver texto da description.",
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Rune Shaper",
@@ -10743,7 +11079,13 @@
       }
     ],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Savage Attacker",
@@ -10897,7 +11239,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Second Skin",
@@ -11074,7 +11423,13 @@
     "spellGrantsNote": "concedido pela feat, ver texto da description.",
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 2,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Shadow-Touched",
@@ -11144,7 +11499,13 @@
     "spellGrantsNote": "concedido pela feat, ver texto da description.",
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 2,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Shadowmoor Hexer",
@@ -11217,7 +11578,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Sharpshooter",
@@ -11702,7 +12069,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Speedy",
@@ -12036,7 +12409,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Squat Nimbleness",
@@ -12106,7 +12485,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Street Justice",
@@ -12170,7 +12555,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Strixhaven Initiate",
@@ -12410,7 +12801,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Survivor (RHW)",
@@ -12437,7 +12834,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Svirfneblin Magic",
@@ -12530,7 +12933,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Tavern Brawler",
@@ -12844,7 +13253,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Touch of Death",
@@ -13180,7 +13596,14 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": 1,
+      "recovery": {
+        "sr": "all",
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Vampire Touched",
@@ -13268,7 +13691,13 @@
     "spellGrantsNote": null,
     "optionalFeatureChoices": [],
     "weaponChoice": null,
-    "weaponMasteryChoice": null
+    "weaponMasteryChoice": null,
+    "uses": {
+      "max": "@prof",
+      "recovery": {
+        "lr": "all"
+      }
+    }
   },
   {
     "name": "Vigor of the Hill Giant",

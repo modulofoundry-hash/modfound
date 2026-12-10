@@ -1968,6 +1968,25 @@ input {
   justify-content: center;
 }
 
+.info-tooltip-footer {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.foundry-charges-roll {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.foundry-charges-roll-result {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 .info-tooltip-box {
   position: absolute;
   z-index: 5;
@@ -2876,6 +2895,149 @@ input {
   min-width: 0;
 }
 
+.foundry-rest-buttons {
+  margin-top: 2px;
+}
+
+.foundry-charges-add {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.foundry-charges-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.foundry-charges-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.foundry-charges-list li:last-child {
+  border-bottom: none;
+}
+
+.foundry-charges-count {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.foundry-charges-source {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.foundry-charges-buttons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.foundry-charges-buttons button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.foundry-charges-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.foundry-charges-remove {
+  color: var(--error);
+}
+
+.foundry-charges-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+}
+
+.foundry-charges-modal-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.foundry-charges-modal-body input {
+  box-sizing: border-box;
+}
+
+.foundry-slot-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.foundry-slot-pips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.foundry-slot-pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 0;
+}
+
+.foundry-slot-pip.is-used {
+  background: var(--accent);
+}
+
+.foundry-hitdice-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.foundry-hitdice-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.foundry-hitdice-result {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .foundry-ability-badge {
   display: flex;
   flex-direction: column;
@@ -3244,6 +3406,20 @@ input {
 .foundry-currency-value {
   font-size: 14px;
   font-weight: 600;
+}
+
+.foundry-currency-clickable {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.foundry-money-box .foundry-currency-row {
+  margin-bottom: 0;
+}
+
+.foundry-money-remove {
+  margin-top: 10px;
 }
 
 .foundry-item-list {

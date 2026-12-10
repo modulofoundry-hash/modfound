@@ -79,6 +79,17 @@ export function rollDeathSaveD20(mode = ADV_MODE.NORMAL) {
   return rollD20(0, mode);
 }
 
+// Dado de Vida gasto em Descanso Curto -- 1 dado do TAMANHO da classe
+// (hitDie, ex "d10") + mod de Constituição, regra real das duas edições.
+// Sem vantagem/desvantagem (não é teste), e sem mínimo-1-por-dado (esse piso
+// é só pra PV de SUBIDA DE NÍVEL, ver computeHitPoints.js -- aqui só não deixa
+// a cura total ficar negativa).
+export function rollHitDie(hitDie, conMod) {
+  const size = Number(String(hitDie ?? "d6").replace(/\D/g, "")) || 6;
+  const result = rollFormula(`1d${size}${fmtSigned(conMod)}`);
+  return { ...result, total: Math.max(0, result.total) };
+}
+
 // Procura, entre as classes do personagem (na ordem gravada), a primeira com
 // `classData.unarmedStrikeDie` (hoje só Monge e Pugilista têm isso extraído)
 // e devolve o dado certo pro NÍVEL atual naquela classe -- `progression` tem

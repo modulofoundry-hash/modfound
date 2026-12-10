@@ -3720,6 +3720,18 @@
           "recovery": {
             "sr": "all",
             "lr": "all"
+          },
+          "scales": {
+            "@scale.fighter.action-surge": [
+              [
+                2,
+                1
+              ],
+              [
+                17,
+                2
+              ]
+            ]
           }
         }
       },
@@ -3775,6 +3787,22 @@
           "max": "@scale.fighter.indomitable",
           "recovery": {
             "lr": "all"
+          },
+          "scales": {
+            "@scale.fighter.indomitable": [
+              [
+                9,
+                1
+              ],
+              [
+                13,
+                2
+              ],
+              [
+                17,
+                3
+              ]
+            ]
           }
         }
       },
@@ -4082,6 +4110,18 @@
           "recovery": {
             "sr": "all",
             "lr": "all"
+          },
+          "scales": {
+            "@scale.fighter.action-surge": [
+              [
+                2,
+                1
+              ],
+              [
+                17,
+                2
+              ]
+            ]
           }
         }
       },
@@ -4151,6 +4191,22 @@
           "max": "@scale.fighter.indomitable",
           "recovery": {
             "lr": "all"
+          },
+          "scales": {
+            "@scale.fighter.indomitable": [
+              [
+                9,
+                1
+              ],
+              [
+                13,
+                2
+              ],
+              [
+                17,
+                3
+              ]
+            ]
           }
         }
       },

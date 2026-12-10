@@ -15,6 +15,11 @@ import { FeatGrants } from "./FeatsInput";
 import { useCharacterAppliers } from "../hooks/useCharacterAppliers";
 import { EquipmentBrowser } from "./EquipmentBrowser";
 import { InfoTooltip } from "./InfoTooltip";
+import { ChargesBox } from "./ChargesBox";
+import { MoneyBox } from "./MoneyBox";
+import { SpellSlotsBox } from "./SpellSlotsBox";
+import { RestButtons } from "./RestButtons";
+import { buildChargedFeatureList } from "../schema/featureUses";
 import racesData from "../data/content/races.json";
 import classesData from "../data/content/classes.json";
 import featsData from "../data/content/feats.json";
@@ -312,6 +317,7 @@ function DetailsTab({
   raceMatch,
   classMatches,
   profileId,
+  onSave,
   advantageMode,
   visibility,
 }) {
@@ -415,7 +421,13 @@ function DetailsTab({
   const specialSense = character.senses?.special?.trim();
 
   return (
-    <div className="foundry-details-tab">
+    <>
+      {/* Monetária -- só no modo de visualização (pedido do usuário,
+          dez/2026), topo da aba Detalhes, cheio-de-largura, mesmo destaque
+          que Cargas/Espaços de Magia já têm. Reaproveita `character.currency`
+          (mesmo dado da aba Inventário). */}
+      {!editable && <MoneyBox currency={character.currency} customCurrency={character.customCurrency} onSave={onSave} />}
+      <div className="foundry-details-tab">
       <div className="foundry-details-col">
         <div className="foundry-box">
           <h4>Perícias</h4>
@@ -704,8 +716,22 @@ function DetailsTab({
             </p>
           </div>
         )}
+        {/* Cargas (contador livre do jogador + detectadas automaticamente em
+            features com `uses`) -- só no modo de visualização (pedido do
+            usuário, dez/2026): grava direto via `onSave`, igual PV/Death
+            Saves, nunca passa pelo fluxo de edição/EDITABLE_KEYS. "Espaços de
+            Magia" mudou pra aba Magias (pedido do usuário). */}
+        {!editable && (
+          <ChargesBox
+            charges={character.charges}
+            autoItems={buildChargedFeatureList({ character, raceMatch, classMatches, totalLevel })}
+            featureUses={character.featureUses}
+            onSave={onSave}
+          />
+        )}
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -1112,7 +1138,7 @@ function formatComponents(components) {
 // -- ícone "ⓘ" ao lado do nome abre isso. `spell` é a entrada JÁ achatada de
 // `spells.json` (campos novos: descriptionHtml/components/durationText/
 // sourceBook/grantors, ver generate-spells-catalog.mjs).
-function SpellInfoModal({ spell, onClose }) {
+function SpellInfoModal({ spell, character, totalLevel, onClose }) {
   const grantors = spell.grantors ?? {};
   return (
     <BrowserModal title={spell.name} onClose={onClose}>
@@ -1120,6 +1146,12 @@ function SpellInfoModal({ spell, onClose }) {
         <p className="spell-info-subtitle">
           {spell.level === 0 ? "Truque" : `Nível ${spell.level}`} — {spell.school}
         </p>
+        {/* Mesmos botões de Ataque/Dano/Cura que já aparecem na lista
+            compacta (SpellRollActions) -- pedido do usuário (dez/2026) pra
+            poder rolar direto daqui, sem fechar e procurar a magia na lista.
+            `spell` aqui já É o catálogo (spells.json), por isso embrulha em
+            `{match: spell}` -- mesmo formato que SpellRollActions espera. */}
+        <SpellRollActions spell={{ match: spell, name: spell.name }} character={character} totalLevel={totalLevel} />
         <div className="spell-info-meta-grid">
           <div>
             <strong>Tempo de Conjuração</strong>
@@ -1178,7 +1210,7 @@ function SpellInfoModal({ spell, onClose }) {
 // Ícone "ⓘ" que abre o SpellInfoModal -- `spell` pode ser `null` (magia sem
 // correspondência no banco, ex: nome digitado errado à mão) e nesse caso o
 // ícone nem aparece, não tem o que mostrar.
-function SpellInfoButton({ spell }) {
+function SpellInfoButton({ spell, character, totalLevel }) {
   const [open, setOpen] = useState(false);
   if (!spell) return null;
   return (
@@ -1186,7 +1218,7 @@ function SpellInfoButton({ spell }) {
       <button type="button" className="spell-info-icon" onClick={() => setOpen(true)} aria-label={`Detalhes de ${spell.name}`}>
         ⓘ
       </button>
-      {open && <SpellInfoModal spell={spell} onClose={() => setOpen(false)} />}
+      {open && <SpellInfoModal spell={spell} character={character} totalLevel={totalLevel} onClose={() => setOpen(false)} />}
     </>
   );
 }
@@ -1348,7 +1380,7 @@ function SpellListGroups({ entries, character, totalLevel }) {
                     {entry.name}
                     {entry.prepared ? " (preparada)" : ""}
                   </span>
-                  <SpellInfoButton spell={entry.match} />
+                  <SpellInfoButton spell={entry.match} character={character} totalLevel={totalLevel} />
                   {entry.match && (
                     <span className="foundry-spell-meta">
                       {SCHOOL_ABBR[entry.match.school] ?? entry.match.school} · {entry.match.time} ·{" "}
@@ -1365,7 +1397,7 @@ function SpellListGroups({ entries, character, totalLevel }) {
   );
 }
 
-function SpellsTab({ character, editable, onChange, classMatches, totalLevel }) {
+function SpellsTab({ character, editable, onChange, classMatches, totalLevel, onSave }) {
   const entries = (character.spells ?? []).map((s) => ({
     ...s,
     match: findSpellMatch(s.name, character.rulesMode),
@@ -1470,6 +1502,7 @@ function SpellsTab({ character, editable, onChange, classMatches, totalLevel }) 
     return (
       <div className="foundry-spells-tab">
         <SpellStatsHeader character={character} totalLevel={totalLevel} extra={headerExtra} />
+        <SpellSlotsBox character={character} classMatches={classMatches} onSave={onSave} />
         <EmptyRow />
       </div>
     );
@@ -1478,6 +1511,7 @@ function SpellsTab({ character, editable, onChange, classMatches, totalLevel }) 
   return (
     <div className="foundry-spells-tab">
       <SpellStatsHeader character={character} totalLevel={totalLevel} extra={headerExtra} />
+      <SpellSlotsBox character={character} classMatches={classMatches} onSave={onSave} />
       {showMechagrimorio && !visibleEntries.length ? (
         <p className="field-hint">Nenhuma magia do Mechagrimório conhecida ainda.</p>
       ) : (
@@ -2286,6 +2320,10 @@ export function FoundrySheetView({ character, onSave, profileId }) {
                   </button>
                 ))}
               </div>
+              {/* Descanso Curto/Longo -- pedido do usuário (dez/2026), mesma
+                  área dos toggles acima. Gravam direto via `onSave`, não
+                  dependem do modo "Editar". */}
+              <RestButtons character={character} classMatches={classMatches} raceMatch={raceMatch} onSave={onSave} hpMax={displayedHpMax} />
             </>
           )}
         </div>

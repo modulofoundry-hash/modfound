@@ -396,6 +396,30 @@ export function createEmptyCharacter() {
     // acima de 0 (FoundrySheetView.jsx cuida disso no mesmo lugar que já
     // muda `hp.value`, nunca precisa de ação separada do jogador).
     deathSaves: { success: 0, failure: 0 },
+    // Contadores livres do jogador (ex: "Flechas", "Ki") -- nome/máximo/atual
+    // escolhidos na hora, ver ChargesBox.jsx. `recoverOn: "short"` recupera em
+    // QUALQUER descanso (curto ou longo, igual Magia de Pacto); "long" só no longo.
+    charges: [],
+    // Espaços de magia "normais" gastos, por círculo (1-9) -- máximo é sempre
+    // CALCULADO (spellSlotsForCharacter.js), nunca guardado; só o gasto persiste.
+    spellSlotsUsed: {},
+    // Espaços de Magia de Pacto (Bruxo) gastos -- piscina própria, separada da de cima.
+    pactSlotsUsed: 0,
+    // Dados de Vida gastos, por ÍNDICE de `classes[]` (cada entrada de classe tem seu
+    // próprio dado -- d6/d8/d10/d12 -- então não dá pra somar numa chave só).
+    hitDiceSpent: {},
+    // Cargas de features de classe/subclasse/raça com `uses` no banco (Segundo
+    // Fôlego, Canalizar Divindade, Pontos de Ki...), detectadas automaticamente
+    // -- ver schema/featureUses.js. Chave = `item.key` (ex: "class:Guerreiro:
+    // Segundo Fôlego:1"), valor = quantidade GASTA (máximo é sempre calculado,
+    // nunca guardado, igual spellSlotsUsed). Separado de `charges` (cargas que
+    // o jogador cria à mão em ChargesBox.jsx).
+    featureUses: {},
+    // Moedas CUSTOM (nome livre + quantidade) da seção "Monetária" na aba
+    // Detalhes -- ver MoneyBox.jsx. As 5 moedas padrão de D&D (PP/GP/EP/SP/CP)
+    // continuam em `currency` (mesmo campo já usado na aba Inventário); isso
+    // aqui é só pras adicionais que o jogador criar à mão.
+    customCurrency: [],
     personality: { trait: "", ideal: "", bond: "", flaw: "" },
     appearance: { gender: "", age: "", height: "", weight: "", eyes: "", hair: "", skin: "", faith: "", description: "" },
     notes: "",

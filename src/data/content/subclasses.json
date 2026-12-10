@@ -591,7 +591,33 @@
         "name": "Experimental Elixir",
         "description": "<p>Whenever you finish a Long Rest while holding Alchemist's Supplies, you can use that tool to magically produce two elixirs. For each elixir, roll on the Experimental Elixir table for the elixir's effect, which is triggered when someone drinks the elixir. The elixir appears in a vial, and the vial vanishes when the elixir is drunk or poured out. If any elixir remains when you finish a Long Rest, the elixir and its vial vanish.</p><p>Drinking an Elixir<br>As a Bonus Action, a creature can drink the elixir or administer it to another creature within 5 feet of itself.</p><p>Creating Additional Elixirs<br>As a Magic action while holding Alchemist's Supplies, you can expend one spell slot to create another elixir. When you do so, you choose its effect from the Experimental Elixir table rather than rolling.</p><p>When you reach certain Artificer levels, you can make an additional elixir at the end of each Long Rest: a total of three at level 5, four at level 9, and five at level 15.</p><p>Experimental Elixir<br>1d6 | Effect<br>1 | Healing. The drinker regains a number of Hit Points equal to 2d8 plus your Intelligence modifier. The number of Hit Points restored increases by 1d8 when you reach Artificer levels 9 (3d8) and 15 (4d8).<br>2 | Swiftness. The drinker's Speed increases by 10 feet for 1 hour. This bonus increases when you reach Artificer levels 9 (15 feet) and 15 (20 feet).<br>3 | Resilience. The drinker gains a +1 bonus to AC for 10 minutes. The duration increases when you reach Artificer levels 9 (1 hour) and 15 (8 hours).<br>4 | Boldness. The drinker can roll 1d4 and add the number rolled to every attack roll and saving throw they make for the next minute. The duration increases when you reach Artificer levels 9 (10 minutes) and 15 (1 hour).<br>5 | Flight. The drinker gains a Fly Speed of 10 feet for 10 minutes. The Fly Speed increases when you reach Artificer levels 9 (20 feet) and 15 (30 feet).<br>6 | You determine the elixir's effect by choosing one of the other rows in this table.</p>",
         "spellGrants": null,
-        "spellGrantsNote": null
+        "spellGrantsNote": null,
+        "uses": {
+          "max": "@scale.alchemist.experimental-elixir-count",
+          "recovery": {
+            "lr": "all"
+          },
+          "scales": {
+            "@scale.alchemist.experimental-elixir-count": [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                9,
+                4
+              ],
+              [
+                15,
+                5
+              ]
+            ]
+          }
+        }
       },
       {
         "level": 3,
@@ -678,6 +704,23 @@
             "cloudkill",
             "raise dead"
           ]
+        },
+        "innate": {
+          "9": {
+            "daily": {
+              "int": [
+                "lesser restoration"
+              ]
+            }
+          },
+          "15": {
+            "daily": {
+              "1": [
+                "greater restoration",
+                "heal"
+              ]
+            }
+          }
         }
       }
     ],
@@ -697,7 +740,29 @@
         "name": "Experimental Elixir",
         "description": "<p>Beginning at 3rd level, whenever you finish a long rest, you can magically produce an experimental elixir in an empty flask you touch. Roll on the Experimental Elixir table for the elixir's effect, which is triggered when someone drinks the elixir. As an action, a creature can drink the elixir or administer it to an incapacitated creature.</p><p>Creating an experimental elixir requires you to have alchemist's supplies on your person, and any elixir you create with this feature lasts until it is drunk or until the end of your next long rest.</p><p>When you reach certain levels in this class, you can make more elixirs at the end of a long rest: two at 6th level and three at 15th level. Roll for each elixir's effect separately. Each elixir requires its own flask.</p><p>You can create additional experimental elixirs by expending a spell slot of 1st level or higher for each one. When you do so, you use your action to create the elixir in an empty flask you touch, and you choose the elixir's effect from the Experimental Elixir table.</p><p><strong>Experimental Elixir</strong></p><table><thead><tr><th>d6</th><th>Effect</th></tr></thead><tbody><tr><td>1</td><td>Healing. The drinker regains a number of hit points equal to 2d4 + your Intelligence modifier.</td></tr><tr><td>2</td><td>Swiftness. The drinker's walking speed increases by 10 feet for 1 hour.</td></tr><tr><td>3</td><td>Resilience. The drinker gains a +1 bonus to AC for 10 minutes.</td></tr><tr><td>4</td><td>Boldness. The drinker can roll a d4 and add the number rolled to every attack roll and saving throw they make for the next minute.</td></tr><tr><td>5</td><td>Flight. The drinker gains a flying speed of 10 feet for 10 minutes.</td></tr><tr><td>6</td><td>Transformation. The drinker's body is transformed as if by the alter self spell. The drinker determines the transformation caused by the spell, the effects of which last for 10 minutes.</td></tr></tbody></table>",
         "spellGrants": null,
-        "spellGrantsNote": null
+        "spellGrantsNote": null,
+        "uses": {
+          "max": "@scale.alchemist.experimental-elixir-count",
+          "recovery": {
+            "lr": "all"
+          },
+          "scales": {
+            "@scale.alchemist.experimental-elixir-count": [
+              [
+                3,
+                1
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                15,
+                3
+              ]
+            ]
+          }
+        }
       },
       {
         "level": 3,
@@ -7909,7 +7974,7 @@
         "spellGrants": null,
         "spellGrantsNote": null,
         "uses": {
-          "max": "@scale.diviner.portent",
+          "max": 2,
           "recovery": {
             "lr": "all"
           }
@@ -17106,7 +17171,7 @@
         "spellGrants": null,
         "spellGrantsNote": null,
         "uses": {
-          "max": "@scale.school-of-divination.portent",
+          "max": 2,
           "recovery": {
             "lr": "all"
           }

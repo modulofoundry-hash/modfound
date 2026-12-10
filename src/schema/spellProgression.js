@@ -188,6 +188,11 @@ export function spellProgressionForCharacter(character, classMatches) {
     // preparada -- ou o fluxo direto de todo mundo).
     hasWizard,
     spellbookSize: hasWizard ? spellbookSize : null,
+    // Nível conjurador combinado (não-Pacto) e nível de círculo de Pacto --
+    // expostos pra `restMechanics.js` montar os Espaços de Magia reais (quantidade
+    // por círculo), não só o teto já usado pra travar o buscador.
+    combinedEffectiveLevel: cappedCombined,
+    pactSpellLevel,
   };
 }
 
